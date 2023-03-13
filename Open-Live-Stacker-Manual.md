@@ -60,7 +60,7 @@ List of available controls will be provided, for example:
 
 In order to change auto parameters like Auto Exposure or Auto While Balance "checkbox" parameter just select/unselect checkbox, to change numerical parameters update the value and press "Enter" to send them to device.
 
-## Stacking
+## Stacking Configuration
 
 Once video is streaming you have two major configuration controls Camera as described above and live stacking:
 
@@ -71,6 +71,8 @@ Once you open stacking menu you'll see two methods: Deep Space Object and Calibr
 ![image](https://user-images.githubusercontent.com/14816918/224694553-3f877599-52ca-45f6-9f9c-b13a757502f8.png)
 
 Note you can select "Debug" checkbox to save intermediate frames for post-processing offline. mjpeg stream images are saved as jpeg files and the rest as RGB tiff files in 8 or 16 bit according to the camera setup. Be careful they can take lot of disk space so use with care.
+
+Once you configured your stacking settings - press "Stack" button to go to Live stacking mode
 
 ### Calibration Frames Stacking
 
@@ -112,6 +114,24 @@ So in order to enable rotation compensation:
 - If you are using Newtonian scope or mirror diagonal that mirrors the image - select "_Derotate Mirror_" - since such optical setup actually changes the direction of the rotation
 - Enter the "_Object ID_", for example m42, ngc472, ic434. It would automatically fill the Target's RA and DE.
 - Geolocation Lat/Lon should be filled automatically if supported by browser. You can always enter them manually
+
+
+## Live Stacking Controls
+
+There are several live stacking controls:
+
+![image](https://user-images.githubusercontent.com/14816918/224706354-afc4abc4-2a80-499c-9905-02e5d31d7cd3.png)
+
+- Pause/Resume - pause and resume stacking - useful for non-tracking mount where you correct the position and restart stacking, or pause stacking and review it without adding more images
+- Save - finish stacking and save the result.
+
+    Note: there are two images are saved
+    
+    - `stacked/stacking_id_stacked.jpeg` - the image as you see. 
+    - `stacked/stacking_id_stacked.tiff` - stacked 16 bit tiff but without white balance and stretch - for offline post-processing. 
+
+- Stretch configuration that handles manual/auto stretch
+
 
 
 
