@@ -66,4 +66,53 @@ Once video is streaming you have two major configuration controls Camera as desc
 
 ![image](https://user-images.githubusercontent.com/14816918/224641996-9cc19a95-64ea-4ed3-aa9c-33aada19b345.png)
 
+Once you open stacking menu you'll see two methods: Deep Space Object and Calibration
+
+![image](https://user-images.githubusercontent.com/14816918/224694553-3f877599-52ca-45f6-9f9c-b13a757502f8.png)
+
+Note you can select "Debug" checkbox to save intermediate frames for post-processing offline. mjpeg stream images are saved as jpeg files and the rest as RGB tiff files in 8 or 16 bit according to the camera setup. Be careful they can take lot of disk space so use with care.
+
+### Calibration Frames Stacking
+
+When you prepare your calibration frames you need to provide a name and just stack them. Note in the name what is the calibration frame is and what are general parameters, for example `darks_2s_gain200` - so you know when and how to use it
+
+![image](https://user-images.githubusercontent.com/14816918/224694852-c52a83ec-90b7-4256-ae78-d0879b5ed607.png)
+
+OLS supports following types of frames right now: darks (should have same exposure, gain and other _camera_ settings), flats - calibration of image non-uniformity and dark flats - same configuration as flats but with closed lid.
+
+After configuring press "Stack" to move to stacking mode.
+
+### Deep Space Objects Stacking
+
+![image](https://user-images.githubusercontent.com/14816918/224697631-2f6536c7-fdf1-4d9d-a98a-f3d7ca0d5381.png)
+
+Lets go over parameters:
+
+#### General:
+
+*Object Name* - the name prefix that is given to an object you are stacking, not mandatory but helps identifying an object you are stacking. Note if you specify Object ID you can skip on it since object id is added to the name as well
+
+#### Calibration Frames:
+
+Darks, Flats and Dark Flats - you can select ones that you prepared before from the drop down list. Note: to use dark flats you need to specify flats for obvious reason.
+
+#### Field Rotation Compensation Settings.
+
+If you are using alt-az mount you'll need to handle field rotation. OLS uses very fast and efficient Fast Furrier Transform registration algorithms. However provides only shift information and does not measure rotation. However field rotation is something that can easily and accurately can can be calculated. And as a good rule, if you know something in advance - use it.
+
+In order to calculate accurate field rotation you need to know:
+
+- Current time - so make sure the time and time zone are setup correctly
+- Geolocation - latitude and longitude - they are detected automatically by browser if such information is available 
+- RA/DE coordinates of the object - that can be derived from object id
+
+So in order to enable rotation compensation:
+
+- Select the "_Derotate_" checkbox
+- If you are using Newtonian scope or mirror diagonal that mirrors the image - select "_Derotate Mirror_" - since such optical setup actually changes the direction of the rotation
+- Enter the "_Object ID_", for example m42, ngc472, ic434. It would automatically fill the Target's RA and DE.
+- Geolocation Lat/Lon should be filled automatically if supported by browser. You can always enter them manually
+
+
+
 
