@@ -4,13 +4,22 @@ OpenLiveStacker (OLS) uses web UI for virtually all interaction. It gives an adv
 
 ## Running the app on Android
 
-Install APK file that can be downloaded from Releases section, you may see some warnings (that it is build for older devices) continue anyway
+Install APK file that can be downloaded from Releases section, you may see some warnings (that it is build for older devices) continue anyway.
+
+![image](https://user-images.githubusercontent.com/14816918/224715777-a1a70cf3-7df2-46db-a0a1-36593e596ee6.png)
 
 Open the app. Connect ASI or UVC camera to the device. You may need USB to type-C or to micro-usb adaptor. The device should support OTG and it needs to be enabled under settings. Note, some devices may need external power to USB be provided. For example SVBony's sv105 camera's cable comes with an additional USB power input.
+
+![image](https://user-images.githubusercontent.com/14816918/224715957-a2446904-86a6-4af0-bee0-a23d4f446e4d.png)
 
 Start the application and on `ASI Device` or `UVC Device` - you'll be asked for permission to access the device and than a browser will be opened with address <http://127.0.0.1:8080>. It is the main OLS interface.
 
 Stacked images and all data is stored under `DCIM/OpenLiveStacker` 
+
+Here a screenshot of live stacking session:
+
+![image](https://user-images.githubusercontent.com/14816918/224716777-cc5d522c-dca3-41ed-9229-5556f3ddb6f1.png)
+
 
 ## Running the app on Linux
 
