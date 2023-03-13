@@ -166,5 +166,22 @@ There are 3 stretch controls
 
 When "Auto" is selected these values are defined automatically, when switching to manual mode, these values would be the ones that auto-stretching have calculated before.
 
+## Saved data
+
+The data is saved into data directory and on Android to `DCIM/OpenLiveStacker`. It contains following 
+
+- stacked - list of stacked results, jpeg after stretching and 16bit tiff before stretching and white balance.
+
+    For example:
+
+        data/stacked/Orion_Nebula_m42_20230313_140554_stacked.jpeg
+        data/stacked/Orion_Nebula_m42_20230313_140554_stacked.tiff
+
+    Where first part is object name if given, catalogue id if provided, and finally the collection date and time.
+
+- calibration - data of calibration frames - floating point tiff files and their index for application
+- debug - raw frames collected during stacking, either jpeg or tiffs 
+
+
 
 
