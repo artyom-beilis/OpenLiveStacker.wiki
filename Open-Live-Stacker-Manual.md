@@ -4,7 +4,7 @@ OpenLiveStacker (OLS) uses web UI for virtually all interaction. It gives an adv
 
 ## Running the app on Android
 
-Install APK file that can be downloaded from Releases section, you may see some warnings (that it is build for older devices) continue anyway.
+Install APK file that can be downloaded from [Releases section](https://github.com/artyom-beilis/OpenLiveStacker/releases), you may see some warnings (that it is build for older devices) continue anyway.
 
 ![image](https://user-images.githubusercontent.com/14816918/224715777-a1a70cf3-7df2-46db-a0a1-36593e596ee6.png)
 
