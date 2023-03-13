@@ -118,9 +118,14 @@ So in order to enable rotation compensation:
 
 ## Live Stacking Controls
 
+### General Controls
+
 There are several live stacking controls:
 
-![image](https://user-images.githubusercontent.com/14816918/224706354-afc4abc4-2a80-499c-9905-02e5d31d7cd3.png)
+Top Left corner:
+
+![image](https://user-images.githubusercontent.com/14816918/224706354-afc4abc4-2a80-499c-9905-02e5d31d7cd3.png) 
+
 
 - Pause/Resume - pause and resume stacking - useful for non-tracking mount where you correct the position and restart stacking, or pause stacking and review it without adding more images
 - Save - finish stacking and save the result.
@@ -132,7 +137,34 @@ There are several live stacking controls:
 
 - Stretch configuration that handles manual/auto stretch
 
+Top right corner:
 
+![image](https://user-images.githubusercontent.com/14816918/224707585-84b99e33-8d7f-40df-a55d-304d28cf55f7.png)
+
+It is live video preview. It opens a 4 times downscaled live image in top right corner - it is useful when manual tracking is used to see the actual position camera looks at, or to see any anomalies during stacking session.
+
+Bottom right
+
+![image](https://user-images.githubusercontent.com/14816918/224710552-e7c4e128-10c3-486b-9113-8ca4c502cbde.png)
+
+Statistics is shown as following: Stacked Images / Failed due to registration / Skipped due to overload.
+
+- Failure due to registration may occur of the frame drifted too far or too fast in comparison to previous frames
+- If the framerate is high, there may be frames skipped due to overload - the app can't handle the stacking fast enough so frames are dropped
+
+### Stretch Controls
+
+By default OLS does auto-stretching, however sometimes using manual controls you can get better results. 
+
+There are 3 stretch controls
+
+![image](https://user-images.githubusercontent.com/14816918/224712175-f9475730-fc04-4717-a2a7-99a11a555de9.png)
+
+- `L` - cut low - remove low potion of the range (usually due to light pollution or background noise) range [0-1]
+- `H` - cut high or digital gain  - stretch the image by multiplying it by factor or cutting high area. range [1-16]
+- `γ` - gamma - gamma correction - range [1..8]
+
+When "Auto" is selected these values are defined automatically, when switching to manual mode, these values would be the ones that auto-stretching have calculated before.
 
 
 
