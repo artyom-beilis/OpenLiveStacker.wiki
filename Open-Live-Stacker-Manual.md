@@ -23,13 +23,29 @@ Here a screenshot of live stacking session:
 
 ## Running the app on Linux
 
-Build the app (see Readme) and run `./build/ols_cmd driver_name build` where driver_name is either `asi` or `uvc` according to the camera type you are using.
+Build the app (see Readme) and run `./build/ols_cmd driver_name build` where driver_name is either `asi` or `uvc` according to the camera type you are using, or alternatively you can use `wdir` - watch directory driver for generic camera assuming camera can save images into directory as "live-stream"
 
 Open browser and access <http://127.0.0.1:8080/> - this is the interface.
 
 1. Provide proper udev rules that provide access to the USB device
 2. Run `chmod a+rw /dev/usb/NNN/MMM` where NNN and MMM are device indexes of USB camera, you can find it by running `lsusb -t`
 3. Run app as root
+
+### Using watch directory driver
+
+It is for integration with Indi, Raspberry PI, DSLR and other cameras that can save in real time images into directory. You need to build it with libraw support to handle raw or dng files.
+
+In this case you run:
+
+    ./build/ols_cmd wdir:FMT@WxH:/path/to/directory/to/watch build
+
+Where W, H width and height of camera image, FMT is data format can be `rgb48` for raw images or other 16 bit images (tiff, 16 bit png), `rgb8` for 8 bit images (like jpeg) and of course path to directory to watch
+
+For example:
+
+    ./build/ols_cmd wdir:rgb48@2028x1520:watch_directory/ build
+
+**WARNING**: once it runs any image or file that is copied to the directory will be processed and removed!
 
 ## User Interface
 
