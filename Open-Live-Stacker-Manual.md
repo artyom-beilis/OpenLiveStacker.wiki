@@ -208,5 +208,14 @@ The data is saved into data directory and on Android to `DCIM/OpenLiveStacker`. 
 - debug - raw frames collected during stacking, either jpeg or tiffs 
 
 
+## Images
+
+Developer's RIG - AZ GTi, 60mm archomat, ASI ZWO 224MC and Android Tablet
+
+![rig](https://user-images.githubusercontent.com/14816918/229337011-72031279-8de8-4be0-b1a1-61d592525230.jpeg)
+
+
+
+
 
 
