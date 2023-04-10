@@ -12,7 +12,7 @@ Open the app. Connect ASI or UVC camera to the device. You may need USB to type-
 
 ![image](https://user-images.githubusercontent.com/14816918/224715957-a2446904-86a6-4af0-bee0-a23d4f446e4d.png)
 
-Start the application and on `ASI Device` or `UVC Device` - you'll be asked for permission to access the device and than a browser will be opened with address <http://127.0.0.1:8080>. It is the main OLS interface.
+Start the application and on `ASI Device` or `UVC Device` - you'll be asked for permission to access the device and than a browser will be opened with address <http://127.0.0.1:8080>. It is the main OLS interface. There is also "Simulated Device" that is used for development and testing purposes.
 
 Stacked images and all data is stored under `DCIM/OpenLiveStacker` 
 
@@ -23,7 +23,13 @@ Here a screenshot of live stacking session:
 
 ## Running the app on Linux
 
-Build the app (see Readme) and run `./build/ols_cmd driver_name build` where driver_name is either `asi` or `uvc` according to the camera type you are using, or alternatively you can use `wdir` - watch directory driver for generic camera assuming camera can save images into directory as "live-stream"
+Build the app (see Readme) and run `./build/ols_cmd config.js`.
+
+The `config.js` contains following fields:
+
+- `libdir` - path to directory with drivers, in our case `build`
+- `driver` - the name of the driver to be used: either `asi` or `uvc` according to the camera type you are using, or alternatively you can use `wdir` - watch directory driver for generic camera assuming camera can save images into directory as "live-stream"
+- `astap` - configuration of ASTAP plate solver
 
 Open browser and access <http://127.0.0.1:8080/> - this is the interface.
 
@@ -35,15 +41,26 @@ Open browser and access <http://127.0.0.1:8080/> - this is the interface.
 
 It is for integration with Indi, Raspberry PI, DSLR and other cameras that can save in real time images into directory. You need to build it with libraw support to handle raw or dng files.
 
-In this case you run:
+In this case you use `wdir` driver and configure it with following parameters:
 
-    ./build/ols_cmd wdir:FMT@WxH:/path/to/directory/to/watch build
+- `width` and `height` - image size
+- `format` - image format - can be `rgb48` for raw images or other 16 bit images (tiff, 16 bit png), `rgb8` for 8 bit images (like jpeg)
+- `path` - the path to directory to watch
 
-Where W, H width and height of camera image, FMT is data format can be `rgb48` for raw images or other 16 bit images (tiff, 16 bit png), `rgb8` for 8 bit images (like jpeg) and of course path to directory to watch
+For example `config.js`
 
-For example:
-
-    ./build/ols_cmd wdir:rgb48@2028x1520:watch_directory/ build
+```
+{
+    "libdir" : "./build",
+    "driver" : "wdir",
+    "wdir" : {
+        "width" : 2028,
+        "height": 1520,
+        "format" : "rgb48",
+        "path" : "./wd"
+    }
+}
+```
 
 **WARNING**: once it runs any image or file that is copied to the directory will be processed and removed!
 
