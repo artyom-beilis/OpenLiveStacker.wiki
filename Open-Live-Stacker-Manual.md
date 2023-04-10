@@ -240,6 +240,23 @@ Here example
 }
 ```
 
+### Setting up plate solver on Andoid
+
+Also open live stacker APK contains `astap_cli`, it does not contain the database itself. You need to download the plate solving database on your device to make it useful.
+
+1. Make sure you run OpenLiveStacker at least ones (even open simulated device) - to create directory structure: `DCIM/OpenLiveStacker`
+2. Download d05 or d20 database [from sourceforege](https://sourceforge.net/projects/astap-program/files/star_databases/). You need to select download `d05_star_database.zip` or `d20_star_database.zip`.
+3. Move the file to `DCIM/OpenLiveStacker` directory using Android Files application
+4. Unzip it there such that it creates `DCIM/OpenLiveStacker/d05_star_database` directory that contains the files inside
+5. Rename it to `db` such that you have directory `DCIM/OpenLiveStacker/db` that contains files like `d05_NNNN.NNNN` or `d20_NNNN.NNNN`
+
+One you have the data in correct location you can use plate solver on Android
+
+### Using plate solver
+
+
+
+
 
 ## Saved data
 
