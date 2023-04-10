@@ -102,11 +102,17 @@ List of available controls will be provided, for example:
 
 In order to change auto parameters like Auto Exposure or Auto While Balance "checkbox" parameter just select/unselect checkbox, to change numerical parameters update the value and press "Enter" to send them to device.
 
+## General Controls
+
+Once video is streaming you have following controls are avalible
+
+![image](https://user-images.githubusercontent.com/14816918/230980824-f248a811-6c38-4968-ad51-080841a6271f.png)
+
+- Camera settings
+- Stacking controls and settings
+- Plate solving
+
 ## Stacking Configuration
-
-Once video is streaming you have two major configuration controls Camera as described above and live stacking:
-
-![image](https://user-images.githubusercontent.com/14816918/224641996-9cc19a95-64ea-4ed3-aa9c-33aada19b345.png)
 
 Once you open stacking menu you'll see two methods: Deep Space Object and Calibration
 
@@ -157,7 +163,6 @@ So in order to enable rotation compensation:
 - Enter the "_Object ID_", for example m42, ngc472, ic434. It would automatically fill the Target's RA and DE.
 - Geolocation Lat/Lon should be filled automatically if supported by browser. You can always enter them manually
 
-
 ## Live Stacking Controls
 
 ### General Controls
@@ -207,6 +212,34 @@ There are 3 stretch controls
 - `γ` - gamma - gamma correction - range [1..8]
 
 When "Auto" is selected these values are defined automatically, when switching to manual mode, these values would be the ones that auto-stretching have calculated before.
+
+## Plate Solving
+
+OpenLiveStacker provides integration with [ASTAP plate solver](https://www.hnsky.org/astap.htm) that can help navigating when the goto or manual mount aren't accurate enough to bring the expected target directly to camera field of view.
+
+### Setting up plate solver on Linux
+
+Install/download `astap_cli` (or normal `astap`) and download one of the recommended databases:
+
+- D05 - smallest database (~100M) that fits cases when camera FOV is ~0.5 degree or larger
+- D20 - large database (~400) that fits smaller image sizes
+- V17 - older database format largest
+
+That make sure that your `config.json` includes `exe` path to `astap_cli` or to `astap` and `db` points to unpacked database location. If you use ordinary installation of ASTAP that has standard db location you can keep exe as just `astap` or `astap_cli` without full path.
+
+Here example
+
+```
+{
+    "libdir" : "./build",
+    "driver" : "asi",
+    "astap" : {
+        "exe": "/usr/local/bin/astap_cli", 
+        "db": "/opt/astap"
+    }
+}
+```
+
 
 ## Saved data
 
