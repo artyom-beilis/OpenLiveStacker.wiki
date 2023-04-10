@@ -254,9 +254,22 @@ One you have the data in correct location you can use plate solver on Android
 
 ### Using plate solver
 
+In order to use plate solver you need to point the telescope to the close direction of the target you are looking for. Since most of tools aren't perfect there is high chance that you may be little bit off. It also may be the case that you don't even know if you are pointing to correct location since the object is very dim and is invisible in non-stacked frames.
+
+Once the telescope is pointing to a location in close proximity to the target open Plate Solving menu and configure it.
+
+- Vertical field of view in degrees. It can be either inserted manually or automatically from pixel size and focal length (updating last to modifies FOV value)
+- RA and DEC coordinates of object. You can also enter object identification and if it is present in the database RA and DE will be filled automatically.
+- Search radius in degrees around the target
+
+![image](https://user-images.githubusercontent.com/14816918/230987070-68ca88d5-86d3-4ca9-a4be-cae7bd29be51.png)
 
 
+Once you press on `Solve` button astap started and if it succeeds an image with an arrow pointing to the target (maybe outside FOV) and the distance to target in degrees
 
+![image](https://user-images.githubusercontent.com/14816918/230986824-0b57399e-467a-4e54-9abf-b19be2b9ab7c.png)
+
+If solving fails a error message will be shown. You can press "Restart" button and try solving again after adjusting.
 
 ## Saved data
 
