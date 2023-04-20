@@ -171,17 +171,17 @@ There are several live stacking controls:
 
 Top Left corner:
 
-![image](https://user-images.githubusercontent.com/14816918/224706354-afc4abc4-2a80-499c-9905-02e5d31d7cd3.png) 
+![image](https://user-images.githubusercontent.com/14816918/233453016-6c1971ee-2e7a-42e7-b186-e2b6087c7ba6.png)
 
-
+- Plate Solving - run plate solving on stacked image
 - Pause/Resume - pause and resume stacking - useful for non-tracking mount where you correct the position and restart stacking, or pause stacking and review it without adding more images
-- Save - finish stacking and save the result.
+- Save and Finish stacking and save the result.
 
     Note: there are two images are saved
     
     - `stacked/stacking_id_stacked.jpeg` - the image as you see. 
     - `stacked/stacking_id_stacked.tiff` - stacked 16 bit tiff but without white balance and stretch - for offline post-processing. 
-
+- Discard and Finish - discard stacked image and return back to live video
 - Stretch configuration that handles manual/auto stretch
 
 Top right corner:
