@@ -221,11 +221,11 @@ OpenLiveStacker provides integration with [ASTAP plate solver](https://www.hnsky
 
 Install/download `astap_cli` (or normal `astap`) and download one of the recommended databases:
 
-- D50 - for: 10 > fov > 0.2 degrees
-- D20 - for: 10 > fov > 0.3 degrees
-- D05 - for: 10 > fov > 0.6 degrees
-- G05 - for: 20 > fov > 1.0 degrees
-- W08 - for: fov > 20 degrees
+- D50 - for: 10 > fov > 0.2 degrees, around 900MB
+- D20 - for: 10 > fov > 0.3 degrees, around 400MB
+- D05 - for: 10 > fov > 0.6 degrees, around 100MB
+- G05 - for: 20 > fov > 1.0 degrees, around 100MB
+- W08 - for: fov > 20 degrees, around 0.3MB
 
 
 
@@ -249,10 +249,10 @@ Here example
 Also open live stacker APK contains `astap_cli`, it does not contain the database itself. You need to download the plate solving database on your device to make it useful.
 
 1. Make sure you run OpenLiveStacker at least ones (even open simulated device) - to create directory structure: `DCIM/OpenLiveStacker`
-2. Download d05 or d20 database [from sourceforege](https://sourceforge.net/projects/astap-program/files/star_databases/). You need to select download `d05_star_database.zip` or `d20_star_database.zip`.
+2. Download the database, for example d05 [from sourceforege](https://sourceforge.net/projects/astap-program/files/star_databases/). You need to select download zip file like `d05_star_database.zip`
 3. Move the file to `DCIM/OpenLiveStacker` directory using Android Files application
-4. Unzip it there such that it creates `DCIM/OpenLiveStacker/d05_star_database` directory that contains the files inside
-5. Rename it to `db` such that you have directory `DCIM/OpenLiveStacker/db` that contains files like `d05_NNNN.NNNN` or `d20_NNNN.NNNN`
+4. Unzip it there such that it creates `DCIM/OpenLiveStacker/d05_star_database` like directory that contains the files inside
+5. Rename it to `db` such that you have directory `DCIM/OpenLiveStacker/db` that contains files like `d05_NNNN.NNNN` 
 
 One you have the data in correct location you can use plate solver on Android
 
