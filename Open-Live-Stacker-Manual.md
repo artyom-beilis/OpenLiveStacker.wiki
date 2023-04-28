@@ -221,9 +221,13 @@ OpenLiveStacker provides integration with [ASTAP plate solver](https://www.hnsky
 
 Install/download `astap_cli` (or normal `astap`) and download one of the recommended databases:
 
-- D05 - smallest database (~100M) that fits cases when camera FOV is ~0.5 degree or larger
-- D20 - large database (~400) that fits smaller image sizes
-- V17 - older database format largest
+- D50 - for: 10 > fov > 0.2 degrees
+- D20 - for: 10 > fov > 0.3 degrees
+- D05 - for: 10 > fov > 0.6 degrees
+- G05 - for: 20 > fov > 1.0 degrees
+- W08 - for: fov > 20 degrees
+
+
 
 That make sure that your `config.json` includes `exe` path to `astap_cli` or to `astap` and `db` points to unpacked database location. If you use ordinary installation of ASTAP that has standard db location you can keep exe as just `astap` or `astap_cli` without full path.
 
