@@ -14,7 +14,7 @@ Open the app. Connect ASI or UVC camera to the device. You may need USB to type-
 
 Start the application and on `ASI Device` or `UVC Device` - you'll be asked for permission to access the device and than a browser will be opened with address <http://127.0.0.1:8080>. It is the main OLS interface. There is also "Simulated Device" that is used for development and testing purposes.
 
-Stacked images and all data is stored under `DCIM/OpenLiveStacker` 
+Stacked images and all data is stored under `Downloads/OpenLiveStacker` 
 
 Here a screenshot of live stacking session:
 
