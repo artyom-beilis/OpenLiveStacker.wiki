@@ -228,7 +228,6 @@ Install/download `astap_cli` (or normal `astap`) and download one of the recomme
 - W08 - for: fov > 20 degrees, around 0.3MB
 
 
-
 That make sure that your `config.json` includes `exe` path to `astap_cli` or to `astap` and `db` points to unpacked database location. If you use ordinary installation of ASTAP that has standard db location you can keep exe as just `astap` or `astap_cli` without full path.
 
 Here example
@@ -244,17 +243,15 @@ Here example
 }
 ```
 
+It is also possible to download ASTAP database from configuration menu
+
 ### Setting up plate solver on Andoid
 
 Also open live stacker APK contains `astap_cli`, it does not contain the database itself. You need to download the plate solving database on your device to make it useful.
 
-1. Make sure you run OpenLiveStacker at least ones (even open simulated device) - to create directory structure: `DCIM/OpenLiveStacker`
-2. Download the database, for example d05 [from sourceforege](https://sourceforge.net/projects/astap-program/files/star_databases/). You need to select download zip file like `d05_star_database.zip`
-3. Move the file to `DCIM/OpenLiveStacker` directory using Android Files application
-4. Unzip it there such that it creates `DCIM/OpenLiveStacker/d05_star_database` like directory that contains the files inside
-5. Rename it to `db` such that you have directory `DCIM/OpenLiveStacker/db` that contains files like `d05_NNNN.NNNN` 
+Go to configuration menu and press on `ASTAP` button. Select a suitable database and click download. It can take some time depending on your communication speed.
 
-One you have the data in correct location you can use plate solver on Android
+Note, for Android 11 users and above. You can't download the database outside the app due to permission model on the newer devices.
 
 ### Using plate solver
 
@@ -277,7 +274,7 @@ If solving fails a error message will be shown. You can press "Restart" button a
 
 ## Saved data
 
-The data is saved into data directory and on Android to `DCIM/OpenLiveStacker`. It contains following 
+The data is saved into data directory and on Android to `Documents/OpenLiveStacker`. It contains following 
 
 - stacked - list of stacked results, jpeg after stretching and 16bit tiff before stretching and white balance.
 
@@ -290,6 +287,12 @@ The data is saved into data directory and on Android to `DCIM/OpenLiveStacker`. 
 
 - calibration - data of calibration frames - floating point tiff files and their index for application
 - debug - raw frames collected during stacking, either jpeg or tiffs 
+- db - ASTAP database
+
+If "Use External SD Card" is checked an SD card is going to be used to store all the data.
+
+- Android 11 and above it is `Documents/OpenLiveStacker` 
+- Android 10 and below it is `Android/data/org.openlivestacker/files/data/OpenLiveStacker`
 
 
 ## Images
