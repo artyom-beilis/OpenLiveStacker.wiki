@@ -8,18 +8,29 @@ Install APK file that can be downloaded from [Releases section](https://github.c
 
 ![image](https://user-images.githubusercontent.com/14816918/224715777-a1a70cf3-7df2-46db-a0a1-36593e596ee6.png)
 
-Open the app. Connect ASI or UVC camera to the device. You may need USB to type-C or to micro-usb adaptor. The device should support OTG and it needs to be enabled under settings. Note, some devices may need external power to USB be provided. For example SVBony's sv105 camera's cable comes with an additional USB power input.
+Open the app, you'll be asked for Geolocation. It is used for astronomical calculations for derotation support and corrections after plate solving. If you don't provide it you can always enter the values manually
 
-![image](https://user-images.githubusercontent.com/14816918/224715957-a2446904-86a6-4af0-bee0-a23d4f446e4d.png)
+Connect ASI or UVC camera to the device. You may need USB to type-C or to micro-usb adaptor. The device should support OTG and it needs to be enabled under settings. Note, some devices may need external power to USB be provided. For example SVBony's sv105 camera's cable comes with an additional USB power input.
+
+![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/83861b62-02b6-4898-a3be-b86cf8f41c8b)
+
+There are following items on the screen:
+
+- Start application using ASI ZWO camera driver 
+- Start application using USB Video Class (UVC) Driver - standard protocol used for web-cameras and cameras like SVBony sv105.
+- Start application using simulation video of M44 captured with telescope with 400mm focal length and 3.75um pixel size very useful for testing an demonstration
+- Option: use internal phone storage or externally mounted SD card
+- Option: open the UI in external browser rather than internal webview
+- Information about the location of the saved data
+
 
 Start the application and on `ASI Device` or `UVC Device` - you'll be asked for permission to access the device and than a live view will be opened and new activity. If you check "Use External Browser", a browser with and address <http://127.0.0.1:8080> will be opened instead. It is the main OLS interface. There is also "Simulated Device" that is used for development and testing purposes.
 
-Stacked images and all data is stored under `Downloads/OpenLiveStacker` 
+Stacked images and all data is stored under `Android/data/org.openlivestacker/files/OpenLiveStacker` 
 
 Here a screenshot of live stacking session:
 
 ![image](https://user-images.githubusercontent.com/14816918/224716777-cc5d522c-dca3-41ed-9229-5556f3ddb6f1.png)
-
 
 ## Running the app on Linux
 
