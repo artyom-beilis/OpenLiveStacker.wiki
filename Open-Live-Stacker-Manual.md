@@ -285,7 +285,7 @@ If solving fails a error message will be shown. You can press "Restart" button a
 
 ## Saved data
 
-The data is saved into data directory and on Android to `Documents/OpenLiveStacker`. It contains following 
+The data is saved into data directory and on Android to `Android/data/org.openlivestacker/files/OpenLiveStacker`. It contains following 
 
 - stacked - list of stacked results, jpeg after stretching and 16bit tiff before stretching and white balance.
 
@@ -301,9 +301,6 @@ The data is saved into data directory and on Android to `Documents/OpenLiveStack
 - db - ASTAP database
 
 If "Use External SD Card" is checked an SD card is going to be used to store all the data.
-
-- Android 11 and above it is `Documents/OpenLiveStacker` 
-- Android 10 and below it is `Android/data/org.openlivestacker/files/data/OpenLiveStacker`
 
 
 ## Images
