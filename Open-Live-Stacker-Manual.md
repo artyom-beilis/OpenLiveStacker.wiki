@@ -112,7 +112,20 @@ List of available controls will be provided, for example:
 
 ![image](https://user-images.githubusercontent.com/14816918/224640552-d07de361-e46a-411a-8acc-4ebcd6ce12d6.png)
 
-In order to change auto parameters like Auto Exposure or Auto While Balance "checkbox" parameter just select/unselect checkbox, to change numerical parameters update the value and press "Enter" to send them to device.
+In order to change auto parameters like Auto Exposure or Auto While Balance "checkbox" parameter just select/unselect checkbox, to change numerical parameters update the value and press "Enter" or "set" to send them to device.
+
+Note, there is special "Auto Str." - auto stretch control that does automatic stretching of live images - it is applied as post processing and does not affect stacking.
+
+### Camera Profiles
+
+Once you configured your camera and your dark frames as desired you can save the configuration profile by opening Settings -> Profiles -> New
+
+![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/ca5a6b94-cd63-4313-a9c6-bdc17f4478e3)
+
+After that you can select one of the saved profiles and quickly switch between various camera/darks configurations
+
+![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/b826b641-e001-455e-ad5d-e47c0d6dc4bc)
+
 
 ## General Controls
 
@@ -278,9 +291,9 @@ Once the telescope is pointing to a location in close proximity to the target op
 ![image](https://user-images.githubusercontent.com/14816918/230987070-68ca88d5-86d3-4ca9-a4be-cae7bd29be51.png)
 
 
-Once you press on `Solve` button astap started and if it succeeds an image with an arrow pointing to the target (maybe outside FOV) and the distance to target in degrees
+Once you press on `Solve` button astap started and if it succeeds an image with an arrow pointing to the target (maybe outside FOV) and the distance to target in degrees and correction that need to be done in either Alt/Az mode or polar RA/DE
 
-![image](https://user-images.githubusercontent.com/14816918/230986824-0b57399e-467a-4e54-9abf-b19be2b9ab7c.png)
+![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/736b6c63-739d-459e-8cab-5408d86b3473)
 
 If solving fails a error message will be shown. You can press "Restart" button and try solving again after adjusting.
 
