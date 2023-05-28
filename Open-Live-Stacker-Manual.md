@@ -12,7 +12,8 @@ Open the app, you'll be asked for Geolocation. It is used for astronomical calcu
 
 Connect ASI or UVC camera to the device. You may need USB to type-C or to micro-usb adaptor. The device should support OTG and it needs to be enabled under settings. Note, some devices may need external power to USB be provided. For example SVBony's sv105 camera's cable comes with an additional USB power input.
 
-![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/83861b62-02b6-4898-a3be-b86cf8f41c8b)
+![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/9016a973-de98-46d8-b441-c3018d3c0b46)
+
 
 There are following items on the screen:
 
@@ -26,7 +27,7 @@ There are following items on the screen:
 
 Start the application and on `ASI Device` or `UVC Device` - you'll be asked for permission to access the device and than a live view will be opened and new activity. If you check "Use External Browser", a browser with and address <http://127.0.0.1:8080> will be opened instead. It is the main OLS interface. There is also "Simulated Device" that is used for development and testing purposes.
 
-Stacked images and all data is stored under `Android/data/org.openlivestacker/files/OpenLiveStacker` 
+Stacked images and all data is stored under `Android/media/org.openlivestacker/files/OpenLiveStacker` 
 
 Here a screenshot of live stacking session:
 
@@ -85,7 +86,7 @@ One the browser is open you are will be suggested to open the camera from the dr
 
 Once the camera is open you need to select the frame format and resolution and start streaming
 
-![image](https://user-images.githubusercontent.com/14816918/224640019-11c156de-2daa-4616-9827-4cce3468e0e8.png)
+![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/1d8a7119-c644-4a43-b932-11aafaf0de1b)
 
 UVC cameras usually support two formats: `mjpeg` and `yuv2` - mjpeg is JPEG compressed format that gives higher frame-rate while yuv2 is uncompressed format that better preserves original image quality.
 
@@ -101,7 +102,7 @@ It is recommended to use `raw16` or `mono16` format according to camera type to 
 
 ### Full Screen
 
-It is recommended to go to full screen mode in settings for better screen utilization.
+It is recommended to go to full screen mode in settings for better screen utilization when working on Linux or external broweser.
 
 ![image](https://user-images.githubusercontent.com/14816918/224640365-e058a293-d35d-4d7b-990c-84b74032599c.png)
 
@@ -115,11 +116,11 @@ In order to change auto parameters like Auto Exposure or Auto While Balance "che
 
 ## General Controls
 
-Once video is streaming you have following controls are avalible
+Once video is streaming you have following controls are available
 
 ![image](https://user-images.githubusercontent.com/14816918/230980824-f248a811-6c38-4968-ad51-080841a6271f.png)
 
-- Camera settings
+- Camera and application settings
 - Stacking controls and settings
 - Plate solving
 
@@ -285,7 +286,7 @@ If solving fails a error message will be shown. You can press "Restart" button a
 
 ## Saved data
 
-The data is saved into data directory and on Android to `Android/data/org.openlivestacker/files/OpenLiveStacker`. It contains following 
+The data is saved into data directory and on Android to `Android/media/org.openlivestacker/files/OpenLiveStacker`. It contains following 
 
 - stacked - list of stacked results, jpeg after stretching and 16bit tiff before stretching and white balance.
 
