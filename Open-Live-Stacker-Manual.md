@@ -1,4 +1,6 @@
-# Open Live Stacker UI manual
+# Open Live Stacker  Manual
+
+OpenLiveStacker runs on both Android and regular Linux environment.
 
 OpenLiveStacker (OLS) uses web UI for virtually all interaction. It gives an advantage of both remote access the application and portability - something that allows easy implementation of Android support.
 
