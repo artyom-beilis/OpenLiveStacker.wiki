@@ -2,13 +2,15 @@
 
 OpenLiveStacker is an application for Electronically Assisted Astronomy (EAA) that uses external camera for imaging and Live Stacking. It runs in Android and in Linux environment.
 
-## Running the app on Android
+## Installing the OLS on Android
 
 Install APK file that can be downloaded from [Releases section](https://github.com/artyom-beilis/OpenLiveStacker/releases)
 
 ![image](https://user-images.githubusercontent.com/14816918/224715777-a1a70cf3-7df2-46db-a0a1-36593e596ee6.png)
 
-Open the app, you'll be asked for Geolocation that is useful for various astronomical computations.
+## Starting OLS
+
+Open the application, you'll be asked for Geolocation that is useful for various astronomical computations.
 
 Connect the camera to the device. You may need USB to type-C or to micro-usb adaptor. The Android device should support OTG and it needs to be enabled under settings. Note, some devices may need external power to USB be provided. For example SVBony's sv105 camera's cable comes with an additional USB power input.
 
@@ -23,47 +25,55 @@ There are following items on the screen:
 - Option: open the UI in external browser rather than internal webview
 - Information about the location of the saved data
 
-
-Start the application and on `ASI Device` or `UVC Device` - you'll be asked for permission to access the device and Camera (it required on some devices) and than a live view will be opened in new activity.
-
-Note: OpenLiveStacker uses web interface to show all controls. You can check "Use External Browser", a browser with and address <http://127.0.0.1:8080> will be opened instead. It is the main OLS interface. 
+Start the application and on `ASI Device` or `UVC Device` - you'll be asked for permission to access the device and Camera (it required on some devices) and than a main UI will be opened.
 
 All the data is saved under `Android/media/org.openlivestacker/files/OpenLiveStacker` 
+
+Note: OpenLiveStacker uses web interface to show all controls. You can check "Use External Browser", a browser with and address <http://127.0.0.1:8080> will be opened instead. It is the main OLS interface. 
 
 Here a screenshot of live stacking session:
 
 ![image](https://user-images.githubusercontent.com/14816918/224716777-cc5d522c-dca3-41ed-9229-5556f3ddb6f1.png)
 
-
-## User Interface
+## User Interface 
 
 ### Opening Camera
 
-One the browser is open you are will be suggested to open the camera from the dropdown list once you open it you'll have access to camera configuration and other settings.
+One the main UI is open you are will be suggested to open the camera from the dropdown list once you open it you'll have access to camera configuration and other settings.
 
 ![image](https://user-images.githubusercontent.com/14816918/224638159-fb6f6bcc-f836-45e3-bb26-0dd77ff28634.png)
 
-Once the camera is open you need to select the frame format and resolution and start streaming
+Once the camera is open you can configure the camera:
 
-![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/1d8a7119-c644-4a43-b932-11aafaf0de1b)
+![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/06a6c5bc-7abf-4b0a-941f-5b2829474619)
 
-UVC cameras usually support two formats: `mjpeg` and `yuv2` - mjpeg is JPEG compressed format that gives higher frame-rate while yuv2 is uncompressed format that better preserves original image quality.
+Now you can configure camera settings, select stream format and start video stream
 
-ASI cameras support following formats: 
+Typical format name contains of format, resolution and binning if applicable
 
-- rgb24 - 8bit format that is converted to RGB at camera level
-- raw8 - 8 bit bayer pattern
-- mono8 - 8 bit mono image
-- raw16 - the full depth 16 bit raw bayer pattern
-- mono16 - the full depth 16 bit raw mono image.
+#### Stream format
 
-It is recommended to use `raw16` or `mono16` format according to camera type to achieve highest dynamic range.
+It consists of data format, resolution and optional binning
 
-### Full Screen
+First is data format
 
-It is recommended to go to full screen mode in settings for better screen utilization when working on Linux or external broweser.
+- UVC cameras usually support two formats: `mjpeg` and `yuv2` - mjpeg is JPEG compressed format that gives higher frame-rate while yuv2 is uncompressed format that better preserves original image quality and it is recommended to use for stacking.
+- ASI cameras support following formats: 
+    - raw16 - the full depth 16 bit raw bayer pattern
+    - mono16 - the full depth 16 bit raw mono image.
+    - rgb24 - 8bit format that is converted to RGB at camera level
+    - raw8 - 8 bit bayer pattern
+    - mono8 - 8 bit mono image
 
-![image](https://user-images.githubusercontent.com/14816918/224640365-e058a293-d35d-4d7b-990c-84b74032599c.png)
+    It is recommended to use `raw16` or `mono16` format according to camera type to achieve highest dynamic range.
+
+Next is resolution for example 1920x1080 - note, for UVC cameras smaller resolution means downscaling, for ASI it is smaller ROI. And finally binning for example bin2- for cameras that support binning, for example
+
+- mjpeg:1920x1080 - full frame for SVBony sv105, mjpeg
+- yuv2:640x480 - downscale frame for SVBony sv105, non-compressed data
+- raw16:1304x976 - full frame for for ASI224MC
+- raw16:652x488 - small ROI for ASI224MC
+- raw16:652x488:bin2 - full frame for ASI224MC with x2 binning
 
 ### Camera Controls
 
