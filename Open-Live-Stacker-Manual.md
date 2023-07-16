@@ -35,7 +35,7 @@ Note: OpenLiveStacker uses web interface to show all controls. You can check "Us
 
 Here a screenshot of live stacking session:
 
-![image](https://user-images.githubusercontent.com/14816918/224716777-cc5d522c-dca3-41ed-9229-5556f3ddb6f1.png)
+![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/4ca7318e-4e21-487f-9039-7ff417602e5e)
 
 ## Camera Controls
 
