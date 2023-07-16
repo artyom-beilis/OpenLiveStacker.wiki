@@ -35,9 +35,9 @@ Here a screenshot of live stacking session:
 
 ![image](https://user-images.githubusercontent.com/14816918/224716777-cc5d522c-dca3-41ed-9229-5556f3ddb6f1.png)
 
-## User Interface 
+## Using OpenLiveStacker
 
-### Opening Camera
+### Camera Controls
 
 One the main UI is open you are will be suggested to open the camera from the dropdown list once you open it you'll have access to camera configuration and other settings.
 
@@ -47,9 +47,7 @@ Once the camera is open you can configure the camera:
 
 ![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/06a6c5bc-7abf-4b0a-941f-5b2829474619)
 
-Now you can configure camera settings, select stream format and start video stream
-
-Typical format name contains of format, resolution and binning if applicable
+Now you can configure camera settings, select stream format and start video stream by pressing stream
 
 #### Stream format
 
@@ -75,15 +73,20 @@ Next is resolution for example 1920x1080 - note, for UVC cameras smaller resolut
 - raw16:652x488 - small ROI for ASI224MC
 - raw16:652x488:bin2 - full frame for ASI224MC with x2 binning
 
-### Camera Controls
+### Camera Configuration
 
-List of available controls will be provided, for example:
+There two to common configurations for all cameras:
+
+1. FPS limit - the maximal frame rate for the app. Note, some cameras can reach 100 and 200 frames per second. Such loads isn't something handheld device can deal with it. Thus FPS limit is defined to prevent too much processing load on the device
+2. "Auto Str." - auto stretch control that does automatic stretching of live images. It is applied as post processing for live stream and does not affect stacking.
+
+There is a further list of available controls specific to camera.
 
 ![image](https://user-images.githubusercontent.com/14816918/224640552-d07de361-e46a-411a-8acc-4ebcd6ce12d6.png)
 
 In order to change auto parameters like Auto Exposure or Auto While Balance "checkbox" parameter just select/unselect checkbox, to change numerical parameters update the value and press "Enter" or "set" to send them to device.
 
-Note, there is special "Auto Str." - auto stretch control that does automatic stretching of live images - it is applied as post processing and does not affect stacking.
+Some parameters like temperature are "read-only"
 
 ### Camera Profiles
 
