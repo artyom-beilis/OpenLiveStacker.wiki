@@ -2,13 +2,15 @@
 
 OpenLiveStacker is an application for Electronically Assisted Astronomy (EAA) that uses external camera for imaging and Live Stacking. It runs in Android and in Linux environment.
 
-## Installing the OLS on Android
+## Starting
+
+### Installing the OLS on Android
 
 Install APK file that can be downloaded from [Releases section](https://github.com/artyom-beilis/OpenLiveStacker/releases)
 
 ![image](https://user-images.githubusercontent.com/14816918/224715777-a1a70cf3-7df2-46db-a0a1-36593e596ee6.png)
 
-## Starting OLS
+### Starting OLS
 
 Open the application, you'll be asked for Geolocation that is useful for various astronomical computations.
 
@@ -35,9 +37,7 @@ Here a screenshot of live stacking session:
 
 ![image](https://user-images.githubusercontent.com/14816918/224716777-cc5d522c-dca3-41ed-9229-5556f3ddb6f1.png)
 
-## Using OpenLiveStacker
-
-### Camera Controls
+## Camera Controls
 
 One the main UI is open you are will be suggested to open the camera from the dropdown list once you open it you'll have access to camera configuration and other settings.
 
@@ -49,7 +49,7 @@ Once the camera is open you can configure the camera:
 
 Now you can configure camera settings, select stream format and start video stream by pressing stream
 
-#### Stream format
+### Stream format
 
 It consists of data format, resolution and optional binning
 
@@ -73,7 +73,7 @@ Next is resolution for example 1920x1080 - note, for UVC cameras smaller resolut
 - raw16:652x488 - small ROI for ASI224MC
 - raw16:652x488:bin2 - full frame for ASI224MC with x2 binning
 
-### Camera Configuration
+### Camera Settings
 
 There two to common configurations for all cameras:
 
@@ -98,8 +98,9 @@ After that you can select one of the saved profiles and quickly switch between v
 
 ![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/b826b641-e001-455e-ad5d-e47c0d6dc4bc)
 
+This allows you both restore camera configuration your need and switch quickly between profiles for different object types or senarios
 
-## General Controls
+## Stacking
 
 Once video is streaming you have following controls are available
 
