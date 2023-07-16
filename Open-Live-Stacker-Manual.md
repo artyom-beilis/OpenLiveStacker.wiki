@@ -37,6 +37,10 @@ Here a screenshot of live stacking session:
 
 ![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/4ca7318e-4e21-487f-9039-7ff417602e5e)
 
+To finish you just press back button on Android screen and then press "Close and Exit"
+
+You can always return to main UI by pressing Live View
+
 ## Camera Controls
 
 One the main UI is open you are will be suggested to open the camera from the dropdown list once you open it you'll have access to camera configuration and other settings.
@@ -110,13 +114,16 @@ Once video is streaming you have following controls are available
 - Stacking controls and settings
 - Plate solving
 
-## Stacking Configuration
+### Stacking Configuration
 
 Once you open stacking menu you'll see two methods: Deep Space Object and Calibration
 
 ![image](https://user-images.githubusercontent.com/14816918/224694553-3f877599-52ca-45f6-9f9c-b13a757502f8.png)
 
-Note you can select "Debug" checkbox to save intermediate frames for post-processing offline. mjpeg stream images are saved as jpeg files and the rest as RGB tiff files in 8 or 16 bit according to the camera setup. Be careful they can take lot of disk space so use with care.
+There are two common options for both methods:
+
+- "Save All Frames" - save all input images so you can do processing with offline tools
+- "Delay" - set a delay for start stacking operation - in case your phone is placed on the telescope itself - wait for shaking to stop.
 
 Once you configured your stacking settings - press "Stack" button to go to Live stacking mode
 
@@ -129,6 +136,19 @@ When you prepare your calibration frames you need to provide a name and just sta
 OLS supports following types of frames right now: darks (should have same exposure, gain and other _camera_ settings), flats - calibration of image non-uniformity and dark flats - same configuration as flats but with closed lid.
 
 After configuring press "Stack" to move to stacking mode.
+
+### Flats calibration using tablet's/smartphone'e screen
+
+In order to calibrate flats you usually need uniform surface of light and tablet's screen can be one. So you can use the tablet's or the phone's screen you are running OLS on as such a flat surface.
+
+- Set Delay for a few seconds - that you can sure you can put the screen on the top of the telescope objective
+- Set white screen for the number of seconds you want to collect flats for.
+
+When you press "Star" the screen will turn white and you can put it quickly in front of the scope. After "Delay" seconds the collection will start and will pause automatically after "white screen seconds" - there will be more Delay seconds white screen. It would return to normal after that when stacking is paused and flat image can be seen and recaptured if needed.
+
+So for example if you set Delay for 5 seconds and white screen for 3 seconds than overall you have 5+3+5 seconds of white screen of which 3 second of data will be collected.
+
+All you need is to press save after completion
 
 ### Deep Space Objects Stacking
 
@@ -151,7 +171,7 @@ If you are using alt-az mount you'll need to handle field rotation. OLS uses ver
 In order to calculate accurate field rotation you need to know:
 
 - Current time - so make sure the time and time zone are setup correctly
-- Geolocation - latitude and longitude - they are detected automatically by browser if such information is available 
+- Geolocation - latitude and longitude - they are detected automatically by the app or can be configured manually via settings genera;
 - RA/DE coordinates of the object - that can be derived from object id
 
 So in order to enable rotation compensation:
