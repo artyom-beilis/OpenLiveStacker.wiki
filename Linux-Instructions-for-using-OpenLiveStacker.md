@@ -1,0 +1,42 @@
+## Running the app on Linux
+
+Build the app (see Readme) and run `./build/ols_cmd config.js`.
+
+The `config.js` contains following fields:
+
+- `libdir` - path to directory with drivers, in our case `build`
+- `driver` - the name of the driver to be used: either `asi` or `uvc` according to the camera type you are using, or alternatively you can use `wdir` - watch directory driver for generic camera assuming camera can save images into directory as "live-stream"
+- `astap` - configuration of ASTAP plate solver
+
+Open browser and access <http://127.0.0.1:8080/> - this is the interface.
+
+1. Provide proper udev rules that provide access to the USB device
+2. Run `chmod a+rw /dev/usb/NNN/MMM` where NNN and MMM are device indexes of USB camera, you can find it by running `lsusb -t`
+3. Run app as root
+
+### Using watch directory driver - for any camera
+
+It is for integration with Indi, Raspberry PI, DSLR and other cameras that can save in real time images into directory. You need to build it with libraw support to handle raw or dng files.
+
+In this case you use `wdir` driver and configure it with following parameters:
+
+- `width` and `height` - image size
+- `format` - image format - can be `rgb48` for raw images or other 16 bit images (tiff, 16 bit png), `rgb8` for 8 bit images (like jpeg)
+- `path` - the path to directory to watch
+
+For example `config.js`
+
+```
+{
+    "libdir" : "./build",
+    "driver" : "wdir",
+    "wdir" : {
+        "width" : 2028,
+        "height": 1520,
+        "format" : "rgb48",
+        "path" : "./wd"
+    }
+}
+```
+
+**WARNING**: once it runs any image or file that is copied to the directory will be processed and removed!
