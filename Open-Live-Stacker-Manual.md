@@ -1,21 +1,18 @@
 # Open Live Stacker  Manual
 
-OpenLiveStacker runs on both Android and regular Linux environment.
-
-OpenLiveStacker (OLS) uses web UI for virtually all interaction. It gives an advantage of both remote access the application and portability - something that allows easy implementation of Android support.
+OpenLiveStacker is an application for Electronically Assisted Astronomy (EAA) that uses external camera for imaging and Live Stacking. It runs in Android and in Linux environment.
 
 ## Running the app on Android
 
-Install APK file that can be downloaded from [Releases section](https://github.com/artyom-beilis/OpenLiveStacker/releases), you may see some warnings (that it is build for older devices) continue anyway.
+Install APK file that can be downloaded from [Releases section](https://github.com/artyom-beilis/OpenLiveStacker/releases)
 
 ![image](https://user-images.githubusercontent.com/14816918/224715777-a1a70cf3-7df2-46db-a0a1-36593e596ee6.png)
 
-Open the app, you'll be asked for Geolocation. It is used for astronomical calculations for derotation support and corrections after plate solving. If you don't provide it you can always enter the values manually
+Open the app, you'll be asked for Geolocation that is useful for various astronomical computations.
 
-Connect ASI or UVC camera to the device. You may need USB to type-C or to micro-usb adaptor. The device should support OTG and it needs to be enabled under settings. Note, some devices may need external power to USB be provided. For example SVBony's sv105 camera's cable comes with an additional USB power input.
+Connect the camera to the device. You may need USB to type-C or to micro-usb adaptor. The Android device should support OTG and it needs to be enabled under settings. Note, some devices may need external power to USB be provided. For example SVBony's sv105 camera's cable comes with an additional USB power input.
 
 ![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/9016a973-de98-46d8-b441-c3018d3c0b46)
-
 
 There are following items on the screen:
 
@@ -27,56 +24,16 @@ There are following items on the screen:
 - Information about the location of the saved data
 
 
-Start the application and on `ASI Device` or `UVC Device` - you'll be asked for permission to access the device and than a live view will be opened and new activity. If you check "Use External Browser", a browser with and address <http://127.0.0.1:8080> will be opened instead. It is the main OLS interface. There is also "Simulated Device" that is used for development and testing purposes.
+Start the application and on `ASI Device` or `UVC Device` - you'll be asked for permission to access the device and Camera (it required on some devices) and than a live view will be opened in new activity.
 
-Stacked images and all data is stored under `Android/media/org.openlivestacker/files/OpenLiveStacker` 
+Note: OpenLiveStacker uses web interface to show all controls. You can check "Use External Browser", a browser with and address <http://127.0.0.1:8080> will be opened instead. It is the main OLS interface. 
+
+All the data is saved under `Android/media/org.openlivestacker/files/OpenLiveStacker` 
 
 Here a screenshot of live stacking session:
 
 ![image](https://user-images.githubusercontent.com/14816918/224716777-cc5d522c-dca3-41ed-9229-5556f3ddb6f1.png)
 
-## Running the app on Linux
-
-Build the app (see Readme) and run `./build/ols_cmd config.js`.
-
-The `config.js` contains following fields:
-
-- `libdir` - path to directory with drivers, in our case `build`
-- `driver` - the name of the driver to be used: either `asi` or `uvc` according to the camera type you are using, or alternatively you can use `wdir` - watch directory driver for generic camera assuming camera can save images into directory as "live-stream"
-- `astap` - configuration of ASTAP plate solver
-
-Open browser and access <http://127.0.0.1:8080/> - this is the interface.
-
-1. Provide proper udev rules that provide access to the USB device
-2. Run `chmod a+rw /dev/usb/NNN/MMM` where NNN and MMM are device indexes of USB camera, you can find it by running `lsusb -t`
-3. Run app as root
-
-### Using watch directory driver
-
-It is for integration with Indi, Raspberry PI, DSLR and other cameras that can save in real time images into directory. You need to build it with libraw support to handle raw or dng files.
-
-In this case you use `wdir` driver and configure it with following parameters:
-
-- `width` and `height` - image size
-- `format` - image format - can be `rgb48` for raw images or other 16 bit images (tiff, 16 bit png), `rgb8` for 8 bit images (like jpeg)
-- `path` - the path to directory to watch
-
-For example `config.js`
-
-```
-{
-    "libdir" : "./build",
-    "driver" : "wdir",
-    "wdir" : {
-        "width" : 2028,
-        "height": 1520,
-        "format" : "rgb48",
-        "path" : "./wd"
-    }
-}
-```
-
-**WARNING**: once it runs any image or file that is copied to the directory will be processed and removed!
 
 ## User Interface
 
