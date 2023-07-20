@@ -27,7 +27,7 @@ There are following items on the screen:
 - Option: open the UI in external browser rather than internal webview
 - Information about the location of the saved data
 
-Start the application and on `ASI Device` or `UVC Device` - you'll be asked for permission to access the device and Camera (it required on some devices) and than a main UI will be opened.
+Start the application and on `ASI Device`, `ToupTek` Device or `UVC Device` - you'll be asked for permission to access the device and Camera (it required on some devices) and than a main UI will be opened.
 
 All the data is saved under `Android/media/org.openlivestacker/files/OpenLiveStacker` 
 
@@ -66,15 +66,16 @@ First is data format
     - rgb24 - 8bit format that is converted to RGB at camera level
     - raw8 - 8 bit bayer pattern
     - mono8 - 8 bit mono image
+- ToupTek support raw16, mono16 and rgb24
 
     It is recommended to use `raw16` or `mono16` format according to camera type to achieve highest dynamic range.
 
-Next is resolution for example 1920x1080 - note, for UVC cameras smaller resolution means downscaling, for ASI it is smaller ROI. And finally binning for example bin2- for cameras that support binning, for example
+Next is resolution for example 1920x1080 - note, for UVC cameras smaller resolution means downscaling, for ASI and Toup it is smaller ROI marked with what part of roi is given. And finally binning for example bin2- for cameras that support binning, for example
 
 - mjpeg:1920x1080 - full frame for SVBony sv105, mjpeg
 - yuv2:640x480 - downscale frame for SVBony sv105, non-compressed data
 - raw16:1304x976 - full frame for for ASI224MC
-- raw16:652x488 - small ROI for ASI224MC
+- raw16:652x488:roi=1/2 - small ROI for ASI224MC
 - raw16:652x488:bin2 - full frame for ASI224MC with x2 binning
 
 ### Camera Settings
