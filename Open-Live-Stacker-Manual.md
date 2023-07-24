@@ -134,9 +134,17 @@ When you prepare your calibration frames you need to provide a name and just sta
 
 ![image](https://user-images.githubusercontent.com/14816918/224694852-c52a83ec-90b7-4256-ae78-d0879b5ed607.png)
 
-OLS supports following types of frames right now: darks (should have same exposure, gain and other _camera_ settings), flats - calibration of image non-uniformity and dark flats - same configuration as flats but with closed lid.
+OLS supports following types of frames right now: darks (should have same exposure, gain and other _camera_ settings), flats - calibration of image non-uniformity and dark-flats - same configuration as flats but with closed lid.
 
-After configuring press "Stack" to move to stacking mode.
+- Darks - correct the background noise of sensor at given configuration  (hot pixels, pattern noise, amp glow etc) it is done with same exposure, gaib as other parameters that you are going to capture images with. It is temperature sensitive - so for cooled cameras make sure you use target temperature. For non-cooled cameras you may need to re calibrate when environment changes. You capture them with camera lid on the objective or even just with camera with closed dust cap. It is additive correction.
+- Flats - corrects for optical path imperfections like vignetting, dust shadows. It is multiplicative component. It depends on optical configuration. You collect it by using quite short exposure - cover the objective with some diffusing material or put a bright screen over the objective as described below. When you capture make sure you obtain non-saturated image somewhat dark gray image. It is multiplication correction. And it depends on your optical configuration. Even rotating camera may require re-calibration.
+- Dark flats - is darks for Flats correction - to remove offsets from flats - taken with same conditions as flats (exposure/gain) but with camera lid on.
+
+How correction works:
+
+    corrected_flats = flats - dark_flats
+    correcting_factor  = max(corrected_flats) / corrected_flats
+    corrected_image = max(image - darks,0) * correcting_factor
 
 ### Flats calibration using tablet's/smartphone'e screen
 
