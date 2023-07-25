@@ -40,3 +40,33 @@ For example `config.js`
 ```
 
 **WARNING**: once it runs any image or file that is copied to the directory will be processed and removed!
+
+### Setting up plate solver on Linux
+
+Install/download `astap_cli` (or normal `astap`) and download one of the recommended databases:
+
+- D50 - for: 6 > fov > 0.2 degrees, around 900MB
+- D20 - for: 6 > fov > 0.3 degrees, around 400MB
+- D05 - for: 6 > fov > 0.6 degrees, around 100MB
+- G05 - for: 20 > fov > 3.0 degrees, around 100MB
+- W08 - for: fov > 20 degrees, around 0.3MB
+
+
+That make sure that your `config.json` includes `exe` path to `astap_cli` or to `astap` and `db` points to unpacked database location. If you use ordinary installation of ASTAP that has standard db location you can keep exe as just `astap` or `astap_cli` without full path.
+
+Here example
+
+```
+{
+    "libdir" : "./build",
+    "driver" : "asi",
+    "astap" : {
+        "exe": "/usr/local/bin/astap_cli", 
+        "db": "/opt/astap"
+    }
+}
+```
+
+It is also possible to download ASTAP database from configuration menu
+
+
