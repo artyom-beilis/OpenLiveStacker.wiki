@@ -234,49 +234,30 @@ Statistics is shown as following: Stacked Images / Failed due to registration / 
 
 ### Stretch Controls
 
-By default OLS does auto-stretching, however sometimes using manual controls you can get better results. 
+By default OLS does auto-stretching, however sometimes using manual controls you can get better results.
+By unchecking auto controls you open manual stretch controls.
 
-There are 3 stretch controls
+There are 3 stretch controls with histogram:
 
-![image](https://user-images.githubusercontent.com/14816918/224712175-f9475730-fc04-4717-a2a7-99a11a555de9.png)
+![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/c4d69197-265d-41ba-a146-92cd4744a6dd)
 
-- `L` - cut low - remove low potion of the range (usually due to light pollution or background noise) range [0-1]
-- `H` - cut high or digital gain  - stretch the image by multiplying it by factor or cutting high area. range [1-16]
-- `γ` - gamma - gamma correction - range [1..8]
+- Left `0` - the line that represents black on the histogram
+- Right `1` - the line that represents white on the histogram
+- Middle `1/2` - the line that represents middle tones - it allows non-linear stretching of the data - gamma correction. Internally OpenLiveStacker uses `asinh` curve `asinh(ax)/asinh(a)`
+
+By dragging these lines you modify the stretch. When you tap/click and move the line you select a new position, with the release the stretch is modified.
+
+There are 5 types of zoom on the histogram to allow precise control (5 buttons on the bottom):
+
+- `vis` - visible - show black and white lines on the left and the right histogram is moved upon stretch change - default
+- `all` - show all the histogram - full dynamic range - the lines are moved upon update
+- `0`, `1/2`, `1` - zoom around black, mid and white range for precise adjustment
 
 When "Auto" is selected these values are defined automatically, when switching to manual mode, these values would be the ones that auto-stretching have calculated before.
 
 ## Plate Solving
 
 OpenLiveStacker provides integration with [ASTAP plate solver](https://www.hnsky.org/astap.htm) that can help navigating when the goto or manual mount aren't accurate enough to bring the expected target directly to camera field of view.
-
-### Setting up plate solver on Linux
-
-Install/download `astap_cli` (or normal `astap`) and download one of the recommended databases:
-
-- D50 - for: 10 > fov > 0.2 degrees, around 900MB
-- D20 - for: 10 > fov > 0.3 degrees, around 400MB
-- D05 - for: 10 > fov > 0.6 degrees, around 100MB
-- G05 - for: 20 > fov > 1.0 degrees, around 100MB
-- W08 - for: fov > 20 degrees, around 0.3MB
-
-
-That make sure that your `config.json` includes `exe` path to `astap_cli` or to `astap` and `db` points to unpacked database location. If you use ordinary installation of ASTAP that has standard db location you can keep exe as just `astap` or `astap_cli` without full path.
-
-Here example
-
-```
-{
-    "libdir" : "./build",
-    "driver" : "asi",
-    "astap" : {
-        "exe": "/usr/local/bin/astap_cli", 
-        "db": "/opt/astap"
-    }
-}
-```
-
-It is also possible to download ASTAP database from configuration menu
 
 ### Setting up plate solver on Andoid
 
@@ -297,7 +278,6 @@ Once the telescope is pointing to a location in close proximity to the target op
 - Search radius in degrees around the target
 
 ![image](https://user-images.githubusercontent.com/14816918/230987070-68ca88d5-86d3-4ca9-a4be-cae7bd29be51.png)
-
 
 Once you press on `Solve` button astap started and if it succeeds an image with an arrow pointing to the target (maybe outside FOV) and the distance to target in degrees and correction that need to be done in either Alt/Az mode or polar RA/DE
 
