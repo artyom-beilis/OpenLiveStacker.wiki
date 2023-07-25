@@ -263,9 +263,7 @@ OpenLiveStacker provides integration with [ASTAP plate solver](https://www.hnsky
 
 Also open live stacker APK contains `astap_cli`, it does not contain the database itself. You need to download the plate solving database on your device to make it useful.
 
-Go to configuration menu and press on `ASTAP` button. Select a suitable database and click download. It can take some time depending on your communication speed.
-
-Note, for Android 11 users and above. You can't download the database outside the app due to permission model on the newer devices.
+Go to configuration menu and press on `ASTAP` button. Select a suitable database and click download. It can take some time depending on your communication speed. Consider using Wifi for large downloads.
 
 ### Using plate solver
 
