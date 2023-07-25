@@ -161,34 +161,37 @@ All you need is to press save after completion
 
 ### Deep Space Objects Stacking
 
-![image](https://user-images.githubusercontent.com/14816918/224697631-2f6536c7-fdf1-4d9d-a98a-f3d7ca0d5381.png)
+![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/b64512a0-1614-4f03-8d7a-72cbec72a080)
 
 Lets go over parameters:
 
 #### General:
 
-*Object Name* - the name prefix that is given to an object you are stacking, not mandatory but helps identifying an object you are stacking. Note if you specify Object ID you can skip on it since object id is added to the name as well
+*Object Id* - the code of the object like M31 or NGC457. It also sets the RA/DE coordinates of the object. It is very important for Alt-Az stacking, optional.
 
-#### Calibration Frames:
-
-Darks, Flats and Dark Flats - you can select ones that you prepared before from the drop down list. Note: to use dark flats you need to specify flats for obvious reason.
+*Extra Name* - name prefix that is given to an object you are stacking, not mandatory but helps identifying an object you are stacking. Note if you specify Object ID you can skip on it since object id is added to the name as well
 
 #### Field Rotation Compensation Settings.
 
 If you are using alt-az mount you'll need to handle field rotation. OLS uses very fast and efficient Fast Furrier Transform registration algorithms. However provides only shift information and does not measure rotation. However field rotation is something that can easily and accurately can can be calculated. And as a good rule, if you know something in advance - use it.
 
-In order to calculate accurate field rotation you need to know:
-
-- Current time - so make sure the time and time zone are setup correctly
-- Geolocation - latitude and longitude - they are detected automatically by the app or can be configured manually via settings genera;
-- RA/DE coordinates of the object - that can be derived from object id
-
-So in order to enable rotation compensation:
+So in order to enable rotation compensation on Alt-AZ mounts:
 
 - Select the "_Derotate_" checkbox
 - If you are using Newtonian scope or mirror diagonal that mirrors the image - select "_Derotate Mirror_" - since such optical setup actually changes the direction of the rotation
-- Enter the "_Object ID_", for example m42, ngc472, ic434. It would automatically fill the Target's RA and DE.
-- Geolocation Lat/Lon should be filled automatically if supported by browser. You can always enter them manually
+- Object Id or known RA/DE coordinates must be provided
+- Geolocation Lat/Lon should be provided. If not configured automatically under Settings - Generarl you can always enter them manually there.
+
+#### Calibration Frames:
+
+Darks, Flats and Dark Flats - you can select ones that you prepared before from the drop down list. Note: to use dark flats you need to specify flats for obvious reason.
+
+#### Misk
+
+- Remove Satellites - remove satellite trails - basically it removes brightest pixel from the stack, so if for example use collected 10 frames only 9 out of 10 data points per pixels are used for an average and maximal is thrown away
+- Save All Frames - saves all input light frames in stack under `debug` directory so they can be used either for debugging or offline post processing.
+- Delay (s) - set a delay of N seconds. It is useful when the smartphone or tablet are connected directly to the scope or mount. This activates the delay of N seconds before stack stars, additionally when pause is pressed last frame is discarded to prevent motion blur entering the stack.
+
 
 ## Live Stacking Controls
 
