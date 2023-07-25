@@ -16,14 +16,16 @@ Open the application, you'll be asked for Geolocation that is useful for various
 
 Connect the camera to the device. You may need USB to type-C or to micro-usb adaptor. The Android device should support OTG and it needs to be enabled under settings. Note, some devices may need external power to USB be provided. For example SVBony's sv105 camera's cable comes with an additional USB power input.
 
-![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/9016a973-de98-46d8-b441-c3018d3c0b46)
+![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/9aff8a6e-24be-43f9-afcb-b11c66ed6508)
 
 There are following items on the screen:
 
-- Start application using ASI ZWO camera driver 
 - Start application using USB Video Class (UVC) Driver - standard protocol used for web-cameras and cameras like SVBony sv105.
+- Start application using ASI ZWO camera driver 
+- Start application using ToupTek camera driver 
 - Start application using simulation video of M44 captured with telescope with 400mm focal length and 3.75um pixel size very useful for testing an demonstration
 - Option: use internal phone storage or externally mounted SD card
+- Option: use UI in landscape more regardless of the device orientation
 - Option: open the UI in external browser rather than internal webview
 - Information about the location of the saved data
 
