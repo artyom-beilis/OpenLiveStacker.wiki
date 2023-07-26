@@ -1,12 +1,12 @@
 # Open Live Stacker  Manual
 
-OpenLiveStacker is an application for Electronically Assisted Astronomy (EAA) that uses external camera for imaging and Live Stacking. It runs in Android and in Linux environment.
+OpenLiveStacker is an application for Electronically Assisted Astronomy (EAA) that uses an external camera for imaging and performs live stacking. It runs on Android and in Linux environments (including Linux Subsystem for Windows).
 
 ## Starting
 
-### Installing the OLS on Android
+### Installing OLS on Android
 
-Install APK file that can be downloaded from [Releases section](https://github.com/artyom-beilis/OpenLiveStacker/releases)
+Install an APK file which has been downloaded from [Releases section](https://github.com/artyom-beilis/OpenLiveStacker/releases)
 
 ![image](https://user-images.githubusercontent.com/14816918/224715777-a1a70cf3-7df2-46db-a0a1-36593e596ee6.png)
 
@@ -14,38 +14,42 @@ Install APK file that can be downloaded from [Releases section](https://github.c
 
 Open the application, you'll be asked for Geolocation that is useful for various astronomical computations.
 
-Connect the camera to the device. You may need USB to type-C or to micro-usb adaptor. The Android device should support OTG and it needs to be enabled under settings. Note, some devices may need external power to USB be provided. For example SVBony's sv105 camera's cable comes with an additional USB power input.
+Connect the camera to the device. 
+
+Note: Connecting the camera to your phone or tablet may require a USB to type-C or to micro-usb adaptor, depending on the device model. The Android device must support OTG and OTG needs to be enabled under settings. 
+
+Note: Some cameras may need external power to be provided. For example SVBony's SV105 camera cable comes with an additional USB power input.
 
 ![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/9aff8a6e-24be-43f9-afcb-b11c66ed6508)
 
 There are following items on the screen:
 
-- Start application using USB Video Class (UVC) Driver - standard protocol used for web-cameras and cameras like SVBony sv105.
+- Start application using USB Video Class (UVC) Driver - standard protocol used for web-cameras and cameras like SVBony SV105.
 - Start application using ASI ZWO camera driver 
 - Start application using ToupTek camera driver 
-- Start application using simulation video of M44 captured with telescope with 400mm focal length and 3.75um pixel size very useful for testing an demonstration
+- Start application using simulation video of M44 captured with telescope with 400mm focal length and 3.75um pixel size very useful for testing and demonstration purposes.
 - Option: use internal phone storage or externally mounted SD card
 - Option: use UI in landscape more regardless of the device orientation
 - Option: open the UI in external browser rather than internal webview
 - Information about the location of the saved data
 
-Start the application and on `ASI Device`, `ToupTek` Device or `UVC Device` - you'll be asked for permission to access the device and Camera (it required on some devices) and than a main UI will be opened.
+Start the application and on `ASI Device`, `ToupTek` Device, or `UVC Device` - you'll be asked for permission to access the camera (depending on your devices) and then the main UI will open.
 
 All the data is saved under `Android/media/org.openlivestacker/files/OpenLiveStacker` 
 
-Note: OpenLiveStacker uses web interface to show all controls. You can check "Use External Browser", a browser with and address <http://127.0.0.1:8080> will be opened instead. It is the main OLS interface. 
+Note: OpenLiveStacker uses a web interface to show all controls. You can check "Use External Browser", a browser with the address <http://127.0.0.1:8080> will be opened instead of the app. It is still the same OLS interface. 
 
-Here a screenshot of live stacking session:
+Here a screenshot of a live stacking session:
 
 ![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/4ca7318e-4e21-487f-9039-7ff417602e5e)
 
-To finish you just press back button on Android screen and then press "Close and Exit"
+To finish you just press the Android back button and then press "Close and Exit"
 
-You can always return to main UI by pressing Live View
+You can always return to the main UI by pressing "Live View"
 
 ## Camera Controls
 
-One the main UI is open you are will be suggested to open the camera from the dropdown list once you open it you'll have access to camera configuration and other settings.
+Once the main UI is open you are will be offered to open the camera from the dropdown list. After you open the camera you'll have access to configuration and other settings.
 
 ![image](https://user-images.githubusercontent.com/14816918/224638159-fb6f6bcc-f836-45e3-bb26-0dd77ff28634.png)
 
@@ -53,13 +57,13 @@ Once the camera is open you can configure the camera:
 
 ![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/06a6c5bc-7abf-4b0a-941f-5b2829474619)
 
-Now you can configure camera settings, select stream format and start video stream by pressing stream
+Now you can configure camera settings. The simplest option is to select stream format and start a video stream by pressing stream
 
 ### Stream format
 
 It consists of data format, resolution and optional binning
 
-First is data format
+First is the data format:
 
 - UVC cameras usually support two formats: `mjpeg` and `yuv2` - mjpeg is JPEG compressed format that gives higher frame-rate while yuv2 is uncompressed format that better preserves original image quality and it is recommended to use for stacking.
 - ASI cameras support following formats: 
@@ -68,11 +72,16 @@ First is data format
     - rgb24 - 8bit format that is converted to RGB at camera level
     - raw8 - 8 bit bayer pattern
     - mono8 - 8 bit mono image
-- ToupTek support raw16, mono16 and rgb24
+- ToupTek cameras support raw16, mono16 and rgb24
 
-    It is recommended to use `raw16` or `mono16` format according to camera type to achieve highest dynamic range.
+It is recommended to use `raw16` or `mono16` format according to camera type to achieve the highest dynamic range.
 
-Next is resolution for example 1920x1080 - note, for UVC cameras smaller resolution means downscaling, for ASI and Toup it is smaller ROI marked with what part of roi is given. And finally binning for example bin2- for cameras that support binning, for example
+Next is resolution. For example 1920x1080.
+
+Note: for UVC cameras smaller resolution means downscaling, for ASI and ToupTek it means a smaller ROI marked with what part of ROI is given. 
+
+The final option is binning (.e.g bin2) for cameras that support binning.
+For example:
 
 - mjpeg:1920x1080 - full frame for SVBony sv105, mjpeg
 - yuv2:640x480 - downscale frame for SVBony sv105, non-compressed data
@@ -82,9 +91,10 @@ Next is resolution for example 1920x1080 - note, for UVC cameras smaller resolut
 
 ### Camera Settings
 
-There two to common configurations for all cameras:
+There are two common configurations for all cameras:
 
-1. FPS limit - the maximal frame rate for the app. Note, some cameras can reach 100 and 200 frames per second. Such loads isn't something handheld device can deal with it. Thus FPS limit is defined to prevent too much processing load on the device
+1. FPS limit - the maximal frame rate for the application. 
+Note: some cameras can reach 100 and 200 frames per second. Such loads aren't something handheld device can deal with it. Thus FPS limit is defined to prevent too much processing load on the device
 2. "Auto Str." - auto stretch control that does automatic stretching of live images. It is applied as post processing for live stream and does not affect stacking.
 
 There is a further list of available controls specific to camera.
