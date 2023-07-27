@@ -5,8 +5,9 @@ Build the app (see Readme) and run `./build/ols_cmd config.js`.
 The `config.js` contains following fields:
 
 - `libdir` - path to directory with drivers, in our case `build`
-- `driver` - the name of the driver to be used: either `asi` or `uvc` according to the camera type you are using, or alternatively you can use `wdir` - watch directory driver for generic camera assuming camera can save images into directory as "live-stream"
+- `driver` - the name of the driver to be used: either `asi`, `toup` or `uvc` according to the camera type you are using, or alternatively you can use `wdir` - watch directory driver for generic camera assuming camera can save images into directory as "live-stream".
 - `astap` - configuration of ASTAP plate solver
+- `toup.oem` - set to true for Meade touptek based cameras.
 
 Open browser and access <http://127.0.0.1:8080/> - this is the interface.
 
