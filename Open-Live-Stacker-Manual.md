@@ -97,29 +97,29 @@ There are two common configurations for all cameras:
 Note: some cameras can reach 100 and 200 frames per second. Such loads aren't something handheld device can deal with it. Thus FPS limit is defined to prevent too much processing load on the device
 2. "Auto Str." - auto stretch control that does automatic stretching of live images. It is applied as post processing for live stream and does not affect stacking.
 
-There is a further list of available controls specific to camera.
+There is a further list of controls which are specific to different cameras.
 
 ![image](https://user-images.githubusercontent.com/14816918/224640552-d07de361-e46a-411a-8acc-4ebcd6ce12d6.png)
 
-In order to change auto parameters like Auto Exposure or Auto While Balance "checkbox" parameter just select/unselect checkbox, to change numerical parameters update the value and press "Enter" or "set" to send them to device.
+If a parameter has an automatic setting, such as Auto Exposure or Auto While Balance, then you cannot set the value manually until you "uncheeck" the checkbox widget. Once the checkbox is unchecked, you can change numerical parameters by updating the value and pressing "Enter" or "set".
 
-Some parameters like temperature are "read-only"
+Note: Some parameters are informational only. You cannot change the temperature of the camera by clicking the value on OLS ;) 
 
 ### Camera Profiles
 
-Once you configured your camera and your dark frames as desired you can save the configuration profile by opening Settings -> Profiles -> New
+Once you have configured your camera and your dark frames as desired you can save the current configuration profile by opening Settings -> Profiles -> New
 
 ![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/ca5a6b94-cd63-4313-a9c6-bdc17f4478e3)
 
-After that you can select one of the saved profiles and quickly switch between various camera/darks configurations
+You can quickly switch between various camera/darks configurations by selecting one of the saved profiles.
 
 ![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/b826b641-e001-455e-ad5d-e47c0d6dc4bc)
 
-This allows you both restore camera configuration your need and switch quickly between profiles for different object types or senarios
+This allows you to both restore camera configurations to normal after experimenting with a new setting and to switch between profiles for different object types or scenarios.
 
 ## Stacking
 
-Once video is streaming you have following controls are available
+Once video is streaming the following controls are available:
 
 ![image](https://user-images.githubusercontent.com/14816918/230980824-f248a811-6c38-4968-ad51-080841a6271f.png)
 
@@ -129,28 +129,35 @@ Once video is streaming you have following controls are available
 
 ### Stacking Configuration
 
-Once you open stacking menu you'll see two methods: Deep Space Object and Calibration
+Once you open the stacking menu you'll see two methods: Deep Space Object and Calibration
 
 ![image](https://user-images.githubusercontent.com/14816918/224694553-3f877599-52ca-45f6-9f9c-b13a757502f8.png)
 
 There are two common options for both methods:
 
-- "Save All Frames" - save all input images so you can do processing with offline tools
-- "Delay" - set a delay for start stacking operation - in case your phone is placed on the telescope itself - wait for shaking to stop.
+- "Save All Frames" - Save all input images so you can do processing with offline tools
+- "Delay" - Set a delay before starting the stacking operation. This is in case your phone is placed on the telescope itself and pressing it will cause the telescope to shift for a few seconds.
 
-Once you configured your stacking settings - press "Stack" button to go to Live stacking mode
+Once you have configured your stacking settings - press the "Stack" button to go to Live Stacking Mode
 
 ### Calibration Frames Stacking
 
-When you prepare your calibration frames you need to provide a name and just stack them. Note in the name what is the calibration frame is and what are general parameters, for example `darks_2s_gain200` - so you know when and how to use it
+When you prepare your calibration frames you need to provide a name so you know which frames you are stacking. 
+Tip: If you include the general parameters of the frame in the name, for example `darks_2s_gain200`, it will be easier to know when and how to use it.
 
 ![image](https://user-images.githubusercontent.com/14816918/224694852-c52a83ec-90b7-4256-ae78-d0879b5ed607.png)
 
-OLS supports following types of frames right now: darks (should have same exposure, gain and other _camera_ settings), flats - calibration of image non-uniformity and dark-flats - same configuration as flats but with closed lid.
+OLS supports Dark, Flat, and Dark-Flat types of frames.
 
-- Darks - correct the background noise of sensor at given configuration  (hot pixels, pattern noise, amp glow etc) it is done with same exposure, gaib as other parameters that you are going to capture images with. It is temperature sensitive - so for cooled cameras make sure you use target temperature. For non-cooled cameras you may need to re calibrate when environment changes. You capture them with camera lid on the objective or even just with camera with closed dust cap. It is additive correction.
-- Flats - corrects for optical path imperfections like vignetting, dust shadows. It is multiplicative component. It depends on optical configuration. You collect it by using quite short exposure - cover the objective with some diffusing material or put a bright screen over the objective as described below. When you capture make sure you obtain non-saturated image somewhat dark gray image. It is multiplication correction. And it depends on your optical configuration. Even rotating camera may require re-calibration.
-- Dark flats - is darks for Flats correction - to remove offsets from flats - taken with same conditions as flats (exposure/gain) but with camera lid on.
+* Darks (should have same exposure, gain and other _camera_ settings)
+
+* Flats - calibration of image non-uniformity 
+
+* Dark-Flats - same configuration as flats but with closed lid.
+
+- Darks - Correct the background noise of sensor for a given configuration (hot pixels, pattern noise, amp glow, etc). it is done with same exposure, gain, and other parameters that you are going to capture images with. It is temperature sensitive - so for cooled cameras make sure you use target temperature. For non-cooled cameras you may need to re-calibrate (retake) when the environment changes. You capture them with camera lid on the objective or even just with camera with closed dust cap. It is an additive correction.
+- Flats - Corrects for optical path imperfections like vignetting or dust shadows. It is a multiplicative correction which depends on the optical configuration. You collect it by using a short exposure - cover the objective with some diffusing material or put a bright screen over the objective. When you capture make sure you obtain non-saturated image somewhat dark gray image. Remember that it depends on your entire optical configuration, so even rotating the camera may require re-calibration.
+- Dark-Flats - These are Darks which correct the Flats themselves. These are taken with same exposure/gain conditions as flats but with the camera lid on.
 
 How correction works:
 
@@ -158,18 +165,16 @@ How correction works:
     correcting_factor  = max(corrected_flats) / corrected_flats
     corrected_image = max(image - darks,0) * correcting_factor
 
-### Flats calibration using tablet's/smartphone'e screen
+### Flats calibration using the screen of you tablet/smartphone
 
-In order to calibrate flats you usually need uniform surface of light and tablet's screen can be one. So you can use the tablet's or the phone's screen you are running OLS on as such a flat surface.
+In order to calibrate flats you need a uniform surface of light and the tablet's screen can be one. So you can use the tablet's or the phone's screen you are running OLS on as such a flat surface.
 
 - Set Delay for a few seconds - that you can sure you can put the screen on the top of the telescope objective
 - Set white screen for the number of seconds you want to collect flats for.
 
 When you press "Star" the screen will turn white and you can put it quickly in front of the scope. After "Delay" seconds the collection will start and will pause automatically after "white screen seconds" - there will be more Delay seconds white screen. It would return to normal after that when stacking is paused and flat image can be seen and recaptured if needed.
 
-So for example if you set Delay for 5 seconds and white screen for 3 seconds than overall you have 5+3+5 seconds of white screen of which 3 second of data will be collected.
-
-All you need is to press save after completion
+So for example if you set Delay for 5 seconds and white screen for 3 seconds than overall you have 5+3+5 seconds of white screen of which 3 second of data will be collected. Press save after completion.
 
 ### Deep Space Objects Stacking
 
@@ -198,7 +203,7 @@ So in order to enable rotation compensation on Alt-AZ mounts:
 
 Darks, Flats and Dark Flats - you can select ones that you prepared before from the drop down list. Note: to use dark flats you need to specify flats for obvious reason.
 
-#### Misk
+#### Misc parameters.
 
 - Remove Satellites - remove satellite trails - basically it removes brightest pixel from the stack, so if for example use collected 10 frames only 9 out of 10 data points per pixels are used for an average and maximal is thrown away
 - Save All Frames - saves all input light frames in stack under `debug` directory so they can be used either for debugging or offline post processing.
