@@ -6,13 +6,24 @@ The `config.js` contains following fields:
 
 - `libdir` - path to directory with drivers, in our case `build`
 - `driver` - the name of the driver to be used: either `asi`, `toup` or `uvc` according to the camera type you are using, or alternatively you can use `wdir` - watch directory driver for generic camera assuming camera can save images into directory as "live-stream".
+
+    For Meade touptek based camera, `toup.oem` - set to true for Meade touptek based cameras.
 - `astap` - configuration of ASTAP plate solver
-- `toup.oem` - set to true for Meade touptek based cameras.
+- `http` - configuration of HTTP server (you can change IP and port there)
 
-Open browser and access <http://127.0.0.1:8080/> - this is the interface.
+Open browser and access <http://127.0.0.1:8080/> - this is the interface. Or access via remote IP on the 8080 port.
 
-1. Provide proper udev rules that provide access to the USB device
-2. Run `chmod a+rw /dev/usb/NNN/MMM` where NNN and MMM are device indexes of USB camera, you can find it by running `lsusb -t`
+## Permission to access camera
+
+If OpenLiveStacker does not find the device or have permission issues you have several options:
+
+1. Provide proper udev rules that provide access to the USB device, for example create file `/etc/udev/rules.d/mycamera.rules`
+
+    `SUBSYSTEMS=="usb", ATTR{idVendor}=="03c3", MODE="0666"`
+
+   where 03c3 is for example vendor id of the camera. Use your camera's vendor ID. You can find it by check output of lsusb.
+
+2. Run `chmod a+rw /dev/usb/NNN/MMM` where NNN and MMM are device indexes of USB camera, you can find it by running `lsusb -t`, need to done every time camera is connected.
 3. Run app as root
 
 ### Using watch directory driver - for any camera
