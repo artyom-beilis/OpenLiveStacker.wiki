@@ -24,16 +24,18 @@ Note: Some cameras may need external power to be provided. For example SVBony's 
 
 There are following items on the screen:
 
-- Start application using USB Video Class (UVC) Driver - standard protocol used for web-cameras and cameras like SVBony SV105.
-- Start application using ASI ZWO camera driver 
-- Start application using ToupTek camera driver 
-- Start application using simulation video of M44 captured with telescope with 400mm focal length and 3.75um pixel size very useful for testing and demonstration purposes.
+- Start application using different drivers:
+    - USB Video Class (UVC) Driver - standard protocol used for web-cameras and cameras like SVBony SV105.
+    - Start application using ASI ZWO camera driver 
+    - Start application using ToupTek camera driver 
+    - Start application using Gphoto2 camera driver (DSLR/Mirrorless)
+    - Start application using simulation video of M44 captured with telescope with 400mm focal length and 3.75um pixel size very useful for testing and demonstration purposes.
 - Option: use internal phone storage or externally mounted SD card
 - Option: use UI in landscape more regardless of the device orientation
 - Option: open the UI in external browser rather than internal webview
 - Information about the location of the saved data
 
-Start the application and on `ASI Device`, `ToupTek` Device, or `UVC Device` - you'll be asked for permission to access the camera (depending on your devices) and then the main UI will open.
+Start the application and on one of camera drivers - you'll be asked for permission to access the camera (depending on your devices) and then the main UI will open.
 
 All the data is saved under `Android/media/org.openlivestacker/files/OpenLiveStacker` 
 
