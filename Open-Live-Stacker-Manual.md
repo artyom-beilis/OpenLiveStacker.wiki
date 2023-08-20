@@ -300,6 +300,16 @@ Once you press on `Solve` button astap started and if it succeeds an image with 
 
 If solving fails a error message will be shown. You can press "Restart" button and try solving again after adjusting.
 
+## Camera Specific Notes:
+
+### DSLR/GPhoto2
+
+In order to use your DSLR with OpenLiveStacker it need to be supported by libgphoto2 and support trigger catpure.
+Put the camera in manual mode, define saving format - you can save in both RAW and JPEG and select the stream you want to see.
+
+Once you start the stream, OLS triggers image capture, downloads it and deletes it and continues. If you camera supports viewfinder option you can select it to prevent the mirror from moving.
+
+
 ## Saved data
 
 The data is saved into data directory and on Android to `Android/media/org.openlivestacker/files/OpenLiveStacker`. It contains following 
