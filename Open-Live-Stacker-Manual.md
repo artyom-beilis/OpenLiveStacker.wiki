@@ -29,6 +29,7 @@ There are following items on the screen:
     - Start application using ASI ZWO camera driver 
     - Start application using ToupTek camera driver 
     - Start application using Gphoto2 camera driver (DSLR/Mirrorless)
+    - Start application using internal Android camera driver (Internal)
     - Start application using simulation video of M44 captured with telescope with 400mm focal length and 3.75um pixel size very useful for testing and demonstration purposes.
 - Option: use internal phone storage or externally mounted SD card
 - Option: use UI in landscape more regardless of the device orientation
@@ -304,11 +305,23 @@ If solving fails a error message will be shown. You can press "Restart" button a
 
 ### DSLR/GPhoto2
 
-In order to use your DSLR with OpenLiveStacker it need to be supported by libgphoto2 and support trigger catpure.
-Put the camera in manual mode, define saving format - you can save in both RAW and JPEG and select the stream you want to see.
+In order to use your DSLR with OpenLiveStacker it need to be supported by libgphoto2 and support trigger capture.
 
-Once you start the stream, OLS triggers image capture, downloads it and deletes it and continues. If you camera supports viewfinder option you can select it to prevent the mirror from moving.
+How to use:
 
+- Put the camera in manual mode, define saving format - you can save in RAW or JPEG (but not both) and select the stream you want to see.
+- Once you start the stream, OLS triggers image capture, downloads it and deletes it and continues.
+- If you camera supports viewfinder option you can select it to prevent the mirror from moving.
+- If you want to preserve images on SDCard select appropriate target (if supported) and disable removing files
+- Note - most of controls done via camera, so for example, if you change major configurations in camera that affect for example output format - you need to restart the application
+
+### Android Internal camera
+
+- Android cameras support JPEG format and YUV. So in the OpenLiveStacker you'll see jpeg and mono formats - mono is the "Y" component of YUV
+- Some cameras support RAW16 format - it is preferred format
+- There is a simulated mono16 that is achieved by downscaling of mono8 full frame without loosing accuracy
+- Zoom control is effective for Jpeg and Mono formats. To change zoom for raw format - select appropriate ROI, for example roi=2/3 or roi=1/3
+- Make sure you use zoom/roi to prevent FOV circle appear since it may cause registration to fail due to attempting to register on eyepiece FOV circle rather than on actual object.
 
 ## Saved data
 
