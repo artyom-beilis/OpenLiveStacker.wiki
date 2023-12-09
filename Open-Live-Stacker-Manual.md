@@ -315,6 +315,9 @@ How to use:
 - If you want to preserve images on SDCard select appropriate target (if supported) and disable removing files
 - Note - most of controls done via camera, so for example, if you change major configurations in camera that affect for example output format - you need to restart the application
 
+*Warning:* DSLR cameras tend to have very large raw images like 24MP is typical. These can pose significant challenge for Android tablets that don't have large amount of memory. It is recommended to use binning or small image size for live stacking to prevent memory overload.
+
+
 ### Android Internal camera
 
 - Android cameras support JPEG format and YUV. So in the OpenLiveStacker you'll see jpeg and mono formats - mono is the "Y" component of YUV
@@ -322,6 +325,8 @@ How to use:
 - There is a simulated mono16 that is achieved by downscaling of mono8 full frame without loosing accuracy
 - Zoom control is effective for Jpeg and Mono formats. To change zoom for raw format - select appropriate ROI, for example roi=2/3 or roi=1/3
 - Make sure you use zoom/roi to prevent FOV circle appear since it may cause registration to fail due to attempting to register on eyepiece FOV circle rather than on actual object.
+
+*Warning:* it is better not to use full camera resolution, use smaller image size like 1920x1080 or 1280x720 for jpeg/mono and use binning and roi for raw images. These cameras usually don't support long exposures and they can easily overload computation pipeline of handheld device.
 
 ## Saved data
 
