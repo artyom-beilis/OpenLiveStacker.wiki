@@ -208,6 +208,7 @@ Darks, Flats and Dark Flats - you can select ones that you prepared before from 
 
 #### Misc parameters.
 
+- Exposure Mpl - synthetic exposure multiplier when several adjacent images are added as if they were single exposure - without registration. It is very useful when maximal camera exposure is too limited - this improves signal for stacking and reduces the overall load on the system.
 - Remove Satellites - remove satellite trails - basically it removes brightest pixel from the stack, so if for example use collected 10 frames only 9 out of 10 data points per pixels are used for an average and maximal is thrown away
 - Save All Frames - saves all input light frames in stack under `debug` directory so they can be used either for debugging or offline post processing.
 - Delay (s) - set a delay of N seconds. It is useful when the smartphone or tablet are connected directly to the scope or mount. This activates the delay of N seconds before stack stars, additionally when pause is pressed last frame is discarded to prevent motion blur entering the stack.
@@ -325,8 +326,11 @@ How to use:
 - There is a simulated mono16 that is achieved by downscaling of mono8 full frame without loosing accuracy
 - Zoom control is effective for Jpeg and Mono formats. To change zoom for raw format - select appropriate ROI, for example roi=2/3 or roi=1/3
 - Make sure you use zoom/roi to prevent FOV circle appear since it may cause registration to fail due to attempting to register on eyepiece FOV circle rather than on actual object.
+- Since many Android cameras have very limited maximal exposure - the signal may be too weak and registration may fail. Use "Exposure Mpl" option in stacking menu - synthetic exposure multiplier when several adjacent images are added as if they were single exposure.
 
 *Warning:* it is better not to use full camera resolution, use smaller image size like 1920x1080 or 1280x720 for jpeg/mono and use binning and roi for raw images. These cameras usually don't support long exposures and they can easily overload computation pipeline of handheld device.
+
+
 
 ## Saved data
 
