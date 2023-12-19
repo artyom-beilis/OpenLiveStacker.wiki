@@ -1,0 +1,1 @@
+OpenLiveStacker does not share or send your data. What you captured is yours.
