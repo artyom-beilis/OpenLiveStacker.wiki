@@ -50,3 +50,18 @@ Two issues:
     It would not hold for a long time but probably will be good enough to achieve synthetic exposure of few seconds that would give a signal that is good enough.
 
 - Current derotation assumes that center of FOV is actually the object, in case of non-tracking handling it isn't actually true, the movement is linear and "derotation" is only need to be done when pausing and recentering the object.
+
+## Frame Quality Esimation
+
+Needed for better EAA and Solar-System stacking
+
+- FWHM calculation and estimation to get a base line
+- Global brightness calculation (if clouds appear)
+
+Probably requires an additional task pre-stacking.
+
+## Planetary/Lonar/Solar Stacking
+
+- Need to refactor the code to move post processing to a separate task/thread (same needed for derotation support)
+- Likely need to add support of marking registration ROI since doing full scale phase correlation on entire image may be challanging
+- Add sharpening post processing control that can work automatically semi automatically (similarly to auto stretch) 
