@@ -318,7 +318,10 @@ How to use:
 - If you want to preserve images on SDCard select appropriate target (if supported) and disable removing files
 - Note - most of controls done via camera, so for example, if you change major configurations in camera that affect for example output format - you need to restart the application
 
-*Warning:* DSLR cameras tend to have very large raw images like 24MP is typical. These can pose significant challenge for Android tablets that don't have large amount of memory. It is recommended to use binning or small image size for live stacking to prevent memory overload.
+*Warnings:* 
+
+- DSLR cameras tend to have very large raw images like 24MP is typical. These can pose significant challenge for Android tablets that don't have large amount of memory. It is recommended to use binning or small image size for live stacking to prevent memory overload.
+- Android can automatically suggest opening the camera as external storage device - don't allow. It would prevent from OLS accessing the camera since it is going to be in use by another application and you'll get failure messages from OLS
 
 
 ### Android Internal camera
