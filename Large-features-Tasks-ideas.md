@@ -60,6 +60,10 @@ Needed for better EAA and Solar-System stacking
 
 Probably requires an additional task pre-stacking.
 
+## Add gradient removal 
+
+It isn't replacement of flats but rather helps to handle light pollution - something like linear (ax+by+c) or quadratic (ax^2+by^2+cxy+dx+ey+f)
+
 ## Planetary/Lonar/Solar Stacking
 
 - Need to refactor the code to move post processing to a separate task/thread (same needed for derotation support)
