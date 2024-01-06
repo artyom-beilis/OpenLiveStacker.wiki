@@ -6,7 +6,7 @@ OpenLiveStacker is an application for Electronically Assisted Astronomy (EAA) th
 
 ### Installing OLS on Android
 
-One option is to install as any Android app from [Google Play directly](https://play.google.com/store/apps/details?id=org.openlivestacker) - simply search "OpenLiveStacker" (without spaces) in play store.
+One option is to install as any Android app from [Google Play](https://play.google.com/store/apps/details?id=org.openlivestacker), or simply search "OpenLiveStacker" (without spaces) in play store.
 
 If you want to have most up-to-date version you can install APK directly from [Releases section](https://github.com/artyom-beilis/OpenLiveStacker/releases)
 
