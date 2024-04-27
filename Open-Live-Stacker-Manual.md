@@ -134,11 +134,11 @@ Once video is streaming the following controls are available:
 
 ### Stacking Configuration
 
-Once you open the stacking menu you'll see two methods: Deep Space Object and Calibration
+Once you open the stacking menu you'll see three methods: Deep Space Object, Planetary Calibration
 
 ![image](https://user-images.githubusercontent.com/14816918/224694553-3f877599-52ca-45f6-9f9c-b13a757502f8.png)
 
-There are two common options for both methods:
+There are two common options for different methods:
 
 - "Save All Frames" - Save all input images so you can do processing with offline tools
 - "Delay" - Set a delay before starting the stacking operation. This is in case your phone is placed on the telescope itself and pressing it will cause the telescope to shift for a few seconds.
@@ -216,6 +216,23 @@ Darks, Flats and Dark Flats - you can select ones that you prepared before from 
 - Save All Frames - saves all input light frames in stack under `debug` directory so they can be used either for debugging or offline post processing.
 - Delay (s) - set a delay of N seconds. It is useful when the smartphone or tablet are connected directly to the scope or mount. This activates the delay of N seconds before stack stars, additionally when pause is pressed last frame is discarded to prevent motion blur entering the stack.
 
+### Planetary stacking
+
+In generally it consists of very basic pre-processing, lucky imaging using filters and post processing that improves details using deconvolution and sharpening
+
+### Filters
+
+Version 29 introduced image quality filters support. There are 3 filter types
+
+![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/2afa4eaa-dc5b-45f6-b2dd-dc7454e63f9a)
+
+
+- Sharpness Percentile - keep specific % of most sharp frames. Useful for general removal of smeared images and lucky imaging
+- Reg. Quality - registration quality score. keep % of frames with best registration - score - useful for solar/moon imaging when there is a significant wind leading to rolling shutter related deformations
+- Brightness Std - track average image brightness, if the current image brightness isn't withing specified N of standard deviations remove it. Useful to handle accidental clouds in frame.
+- Min Stat Size - collect statistics over 1st N images before filters are applied
+- Drop First Frames - use first "Min Stat Size" frame only to collect statistics - only available for planetary stacking
+
 
 ## Live Stacking Controls
 
@@ -276,6 +293,19 @@ There are 5 types of zoom on the histogram to allow precise control (5 buttons o
 - `0`, `1/2`, `1` - zoom around black, mid and white range for precise adjustment
 
 When "Auto" is selected these values are defined automatically, when switching to manual mode, these values would be the ones that auto-stretching have calculated before.
+
+### Planetary Stacking Controls
+
+Planetary controls are opened with pressing on "Saturn" icon.
+
+There are controls for Richardson-Lucy deconvolution and unsharp mask filters:
+
+For deconvolution there are Sigma - the point spread function size in pixels - basically how "blurred" the stacked image. The more image is blurred the bigger sigma should be. Setting it to 0 disables process. Number of iterations defines how hard the algorithm tries to improve the image. Note higher values make longer processing times.
+
+Unsharp mask filter has two basic parameters: Sigma and strength - the control how strongly edges are sharpened.
+
+![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/015e0b60-a3db-4632-918c-bd0ac91d336d)
+
 
 ## Plate Solving
 
