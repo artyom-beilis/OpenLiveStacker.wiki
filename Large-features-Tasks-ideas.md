@@ -31,13 +31,10 @@ So registration of rotation need to be added the correct for small changes in an
 What need to do:
 
 - Move derotation from preprocessing to stacking so rotation angle can be updated in a single flow
-- Move post processing to separate task/thread to reduce load on stacking thread (since it also need to do rotation)
 - Select suitable algorithm that we can run once in several seconds:
     - polar transform + phase correlation
     - registration of several patches 
     - registration of patches around some detected stars?
-- Same change will improve performance of post processing since we will can skip some frames if post processing does not handle the load. 
-
 
 ## Improve non-tracking Stacking
 
@@ -51,21 +48,6 @@ Two issues:
 
 - Current derotation assumes that center of FOV is actually the object, in case of non-tracking handling it isn't actually true, the movement is linear and "derotation" is only need to be done when pausing and recentering the object.
 
-## Frame Quality Esimation
+## Free movement stacking
 
-Needed for better EAA and Solar-System stacking
-
-- FWHM calculation and estimation to get a base line
-- Global brightness calculation (if clouds appear)
-
-Probably requires an additional task pre-stacking.
-
-## Add gradient removal 
-
-It isn't replacement of flats but rather helps to handle light pollution - something like linear (ax+by+c) or quadratic (ax^2+by^2+cxy+dx+ey+f)
-
-## Planetary/Lonar/Solar Stacking
-
-- Need to refactor the code to move post processing to a separate task/thread (same needed for derotation support)
-- Likely need to add support of marking registration ROI since doing full scale phase correlation on entire image may be challanging
-- Add sharpening post processing control that can work automatically semi automatically (similarly to auto stretch) 
+Allow reverse stacking when last image is combined with all images before and if movement is too large they are thrown away, this will allow visual like movement and automatic restart of stacking.
