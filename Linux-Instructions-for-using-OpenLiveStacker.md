@@ -30,7 +30,7 @@ If OpenLiveStacker does not find the device or have permission issues you have s
 
 It is for integration with Indi, Raspberry PI, DSLR and other cameras that can save in real time images into directory.
 
-You need to build it with libraw support to handle raw or dng files and with libccfitsio for support of FITS files
+You need to build it with libraw support to handle raw or dng files and with libcfitsio for support of FITS files
 
 In this case you use `wdir` driver and configure it with following parameters:
 
