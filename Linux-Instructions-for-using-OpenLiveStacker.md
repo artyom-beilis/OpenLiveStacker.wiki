@@ -28,12 +28,14 @@ If OpenLiveStacker does not find the device or have permission issues you have s
 
 ### Using watch directory driver - for any camera
 
-It is for integration with Indi, Raspberry PI, DSLR and other cameras that can save in real time images into directory. You need to build it with libraw support to handle raw or dng files.
+It is for integration with Indi, Raspberry PI, DSLR and other cameras that can save in real time images into directory.
+
+You need to build it with libraw support to handle raw or dng files and with libccfitsio for support of FITS files
 
 In this case you use `wdir` driver and configure it with following parameters:
 
 - `width` and `height` - image size
-- `format` - image format - can be `rgb48` for raw images or other 16 bit images (tiff, 16 bit png), `rgb8` for 8 bit images (like jpeg)
+- `format` - image format - can be `rgb48` or `raw16` for raw or firs images images or other 16 bit images (tiff, 16 bit png), `rgb8` for 8 bit images (like jpeg)
 - `path` - the path to directory to watch
 
 For example `config.js`
