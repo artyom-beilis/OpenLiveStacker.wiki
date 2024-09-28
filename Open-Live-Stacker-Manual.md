@@ -22,7 +22,7 @@ Note: Connecting the camera to your phone or tablet may require a USB to type-C 
 
 Note: Some cameras may need external power to be provided. For example SVBony's SV105 camera cable comes with an additional USB power input.
 
-![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/9aff8a6e-24be-43f9-afcb-b11c66ed6508)
+![image](https://github.com/user-attachments/assets/c22d6afb-3cf2-48ef-aa49-bb39011b6469)
 
 There are following items on the screen:
 
@@ -36,7 +36,9 @@ There are following items on the screen:
 - Option: use internal phone storage or externally mounted SD card
 - Option: use UI in landscape more regardless of the device orientation
 - Option: open the UI in external browser rather than internal webview
+- The limit on memory to use for image processing. 0 for no limit. Default 1/4 of RAM.
 - Information about the location of the saved data
+
 
 Start the application and on one of camera drivers - you'll be asked for permission to access the camera (depending on your devices) and then the main UI will open.
 
@@ -204,6 +206,7 @@ So in order to enable rotation compensation on Alt-AZ mounts:
 - Object Id or known RA/DE coordinates must be provided
 - Geolocation Lat/Lon should be provided. If not configured automatically under Settings - Generarl you can always enter them manually there.
 
+
 #### Calibration Frames:
 
 Darks, Flats and Dark Flats - you can select ones that you prepared before from the drop down list. Note: to use dark flats you need to specify flats for obvious reason.
@@ -233,6 +236,22 @@ Version 29 introduced image quality filters support. There are 3 filter types
 - Min Stat Size - collect statistics over 1st N images before filters are applied
 - Drop First Frames - use first "Min Stat Size" frame only to collect statistics - only available for planetary stacking
 
+### Non-Tracking Dynamic
+
+This is special stacking mode designed for non-tracking mounts for "eyepiece like" experience.
+
+How this mode behaves:
+
+- If movement of the mount detected (sudden gap in stacking) the stack is reset and started from the begging
+- The stacked image always refers to latest live video location - but it get enhanced with previous captured images
+
+There is an additional parameter of "Skip Frames" before stacking is started - to let the mount and the scope shop shaking after the movement. Typical recommended values is 3-5 depending on the exposure time and stability of the mount.
+
+Some technical details, the stacking calculates average of the frames till a certain level N of frames is reached - such that too much of the old data is present in the stack - basically N is the number of frames needed to 1/8 of FOV to be out. And if the number is larger the older values receive a decay:
+
+![image](https://github.com/user-attachments/assets/c4da2d1b-5f6c-4c7a-8853-68b77fe32b0d)
+
+Where `S_n` is stacked image and `I_n` is input image
 
 ## Live Stacking Controls
 
