@@ -85,10 +85,3 @@ What need to do:
     - registration of patches around some detected stars?
 
 
-
-# Implemented
-
-## Free movement stacking 
-
-Allow reverse stacking when last image is combined with all images before and if movement is too large they are thrown away, this will allow visual like movement and automatic restart of stacking.
-
