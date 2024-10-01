@@ -28,7 +28,7 @@ Details
 
 Three possible approaches:
 
-- Port [Indigo](https://www.indigo-astronomy.org/) to Android
+1. Port [Indigo](https://www.indigo-astronomy.org/) to Android
     - Pros:
         - it already by design allowed to run as library
         - permissive BSD-2 license (also some 3rd part components are GPL)
@@ -38,7 +38,7 @@ Three possible approaches:
         - non-standard custom made Makefiles
         - For serial protocol works directly with file descriptor (read/write) - so probably at least pipe based simulation is needed to make it work, temios probably possible to "redefine" at header level
 
-- Port [Indi](https://indilib.org/) to work as library and to Android
+2. Port [Indi](https://indilib.org/) to work as library and to Android
     - Pros:
         - Well structured, object oriented C++ design
         - Widely used - with known pitfails - larger community
@@ -47,13 +47,20 @@ Three possible approaches:
     - Cons:
         - Need to replace client/server layer with library interface - not clear if doable at all since all driver designed to run as separate process
         - Very complex infrastructure/dependencies - not clear how to do the separation
-- Implement manually the protocol - at least for synscan, probably lx200 etc
+3. Implement manually the protocol - at least for synscan, probably lx200 etc
     - Pros:
         - Probably simpler in very short term
     - Cons:
         - I can implement only for Synscan, maybe NexStar since these devices I own
         - Re-implementing existing infrastructure without
         - Still need to use indigo or indi as client for Linux runs
+4. Implement SynScan App protocol (not to be confused with synscan telescope)
+    - Pros:
+        - Even simpler than one above
+    - Cons:
+        - I can implement only for Synscan
+        - Still need to use indigo or indi as client for Linux runs
+        - requires running SynScan app on Linux - so solution for Android only
 
 Pitfalls: Android does not provide serial interface, so need to use libusb with appropriate library that converts USB to serial like API. Some implementations use file descriptors directly and it means that middle-ware need to be provided
 
