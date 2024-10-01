@@ -1,3 +1,5 @@
+# TODO
+
 ## Improve Multi-View/remote access support
 
 Details
@@ -22,19 +24,38 @@ Details
   So give user capability to define pin code and only ones
   who logged in can actually modify OLS settings
   
-  
-## Fix Field Rotation Calculation
+## Add support of mount control
 
-Also OLS calculates field rotation for AZ Mounts it isn't good enough in some cases (probably to various alignment issues)
-So registration of rotation need to be added the correct for small changes in angles
+Three possible approaches:
 
-What need to do:
+- Port [Indigo](https://www.indigo-astronomy.org/) to Android
+    - Pros:
+        - it already by design allowed to run as library
+        - permissive BSD-2 license (also some 3rd part components are GPL)
+    - Cons:
+        - Written in C - harder to work 
+        - Less common project in comparison to indi
+        - non-standard custom made Makefiles
+        - For serial protocol works directly with file descriptor (read/write) - so probably at least pipe based simulation is needed to make it work, temios probably possible to "redefine" at header level
 
-- Move derotation from preprocessing to stacking so rotation angle can be updated in a single flow
-- Select suitable algorithm that we can run once in several seconds:
-    - polar transform + phase correlation
-    - registration of several patches 
-    - registration of patches around some detected stars?
+- Port [Indi](https://indilib.org/) to work as library and to Android
+    - Pros:
+        - Well structured, object oriented C++ design
+        - Widely used - with known pitfails - larger community
+        - Looks like more mount supported, larger functionality
+        - Serial interface is wrapped with `tty_*` functions so easier replacement of USB to serial interface (probably)
+    - Cons:
+        - Need to replace client/server layer with library interface - not clear if doable at all since all driver designed to run as separate process
+        - Very complex infrastructure/dependencies - not clear how to do the separation
+- Implement manually the protocol - at least for synscan, probably lx200 etc
+    - Pros:
+        - Probably simpler in very short term
+    - Cons:
+        - I can implement only for Synscan, maybe NexStar since these devices I own
+        - Re-implementing existing infrastructure without
+        - Still need to use indigo or indi as client for Linux runs
+
+Pitfalls: Android does not provide serial interface, so need to use libusb with appropriate library that converts USB to serial like API. Some implementations use file descriptors directly and it means that middle-ware need to be provided
 
 ## Improve non-tracking Stacking
 
@@ -48,6 +69,26 @@ Two issues:
 
 - Current derotation assumes that center of FOV is actually the object, in case of non-tracking handling it isn't actually true, the movement is linear and "derotation" is only need to be done when pausing and recentering the object.
 
-## Free movement stacking
+
+  
+## Fix Field Rotation Calculation - Not Sure there is urgency in it
+
+Also OLS calculates field rotation for AZ Mounts it isn't good enough in some cases (probably to various alignment issues)
+So registration of rotation need to be added the correct for small changes in angles
+
+What need to do:
+
+- Move derotation from preprocessing to stacking so rotation angle can be updated in a single flow
+- Select suitable algorithm that we can run once in several seconds:
+    - polar transform + phase correlation
+    - registration of several patches 
+    - registration of patches around some detected stars?
+
+
+
+# Implemented
+
+## Free movement stacking 
 
 Allow reverse stacking when last image is combined with all images before and if movement is too large they are thrown away, this will allow visual like movement and automatic restart of stacking.
+
