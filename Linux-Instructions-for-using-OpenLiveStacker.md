@@ -5,7 +5,7 @@ Build the app (see Readme) and run `./build/ols_cmd config.js`.
 The `config.js` contains following fields:
 
 - `libdir` - path to directory with drivers, in our case `build`
-- `driver` - the name of the driver to be used: either `asi`, `toup` or `uvc` according to the camera type you are using, or alternatively you can use `wdir` - watch directory driver for generic camera assuming camera can save images into directory as "live-stream".
+- `driver` - the name of the driver to be used: either `asi`, `toup`, `indigo` or `uvc`,  according to the camera type you are using, or alternatively you can use `wdir` - watch directory driver for generic camera assuming camera can save images into directory as "live-stream".
 
     For Meade touptek based camera, `toup.oem` - set to true for Meade touptek based cameras.
 - `astap` - configuration of ASTAP plate solver
@@ -25,6 +25,18 @@ If OpenLiveStacker does not find the device or have permission issues you have s
 
 2. Run `chmod a+rw /dev/usb/NNN/MMM` where NNN and MMM are device indexes of USB camera, you can find it by running `lsusb -t`, need to done every time camera is connected.
 3. Run app as root
+
+### Using indigo driver 
+
+By default it connects to localhost indigo server.
+
+You can connect to remote host by setting indigo.connection to  "host:port" or load the driver directly, by setting its name:
+
+```
+"indigo": {"connection": "indigo_ccd_svb" }
+```
+
+Note only indigo drivers supported, not indi called by indigo.
 
 ### Using watch directory driver - for any camera
 
