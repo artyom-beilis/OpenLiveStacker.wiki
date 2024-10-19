@@ -33,10 +33,30 @@ By default it connects to localhost indigo server.
 You can connect to remote host by setting indigo.connection to  "host:port" or load the driver directly, by setting its name:
 
 ```
-"indigo": {"connection": "indigo_ccd_svb" }
+"indigo": {
+    "connection": "indigo_ccd_svb" 
+}
 ```
 
-Note only indigo drivers supported, not indi called by indigo.
+Don't use indigo driver with indi server - not supported
+
+### Using indi driver 
+
+By default it connects to localhost indigo server.
+
+You can connect to remote host by setting indigo.connection to  "host:port" or load the driver directly, by setting its name:
+
+```
+"indi": {
+    "connection": "192.168.2.101:7624"
+}
+```
+
+You can start the server automatically with OpenLiveStacker by providing a `"start_cmd"` command to start indiserver
+
+"indi" : {
+     "start_cmd" : "indiserver indi_svbony_ccd"
+}
 
 ### Using watch directory driver - for any camera
 
