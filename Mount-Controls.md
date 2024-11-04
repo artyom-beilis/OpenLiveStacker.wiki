@@ -35,3 +35,28 @@ Once the mount is connected the mount controls button will appear
 Upon pressing mount controls appear on the screen:
 
 ![image](https://github.com/user-attachments/assets/cd88c793-b094-4c9a-9e09-806fe73b00bc)
+
+Notes:
+
+-   Goto target can be catalog code like M45, NGC467, star name like Polaris, planet name like Venus, Jupiter and Moon and Sun.
+    
+    You can also write target in RA/DE coordinates like `03:47:24, +24:07:00`
+- When manually aligning the mount on a star select a star in goto target, Center the star in the field of view and press sync for two seconds. It can be used when plate solve does not work well or just manual alignment is preferred
+
+
+## Using with Plate Solving.
+
+![image](https://github.com/user-attachments/assets/926a040c-93ca-449d-928e-72c29d89aec0)
+
+When the mount is connected new options appear `Solve & Sync` and `Solve, Sync and GoTo`.
+
+- `Solve & Sync` plate solves the image and if successful synchronises the mount with current location
+- `Solve, Sync & Goto` works as above but also performs goto to the selected "Object" upon success
+
+When mount it connected the plate solver (ASTAP) searches around the coordinates the mount is pointed to. If you 
+uncheck `Use Mount Position` the search will be performed around the target - it is useful when the mount is not aligned and way
+off the expected location. 
+
+
+
+
