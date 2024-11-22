@@ -52,11 +52,11 @@ You can connect to remote host by setting indigo.connection to  "host:port" or l
 }
 ```
 
-You can start the server automatically with OpenLiveStacker by providing a `"start_cmd"` command to start indiserver
+### Starting external indi or indigo server
 
-"indi" : {
-     "start_cmd" : "indiserver indi_svbony_ccd"
-}
+You can start the server automatically with OpenLiveStacker by providing a `"start_cmd"` command to start for example indiserver
+
+    "start_cmd" : "indiserver indi_svbony_ccd"
 
 ### Using watch directory driver - for any camera
 
