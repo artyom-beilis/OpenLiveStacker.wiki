@@ -124,6 +124,12 @@ You can quickly switch between various camera/darks configurations by selecting 
 
 This allows you to both restore camera configurations to normal after experimenting with a new setting and to switch between profiles for different object types or scenarios.
 
+## Mount Control
+
+Mount control support is experimental and based on Indi port to Android.
+
+Read [Mount Controls manual](https://github.com/artyom-beilis/OpenLiveStacker/wiki/Mount-Controls) for detailed instructions 
+
 ## Stacking
 
 Once video is streaming the following controls are available:
