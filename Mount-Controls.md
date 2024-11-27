@@ -11,21 +11,25 @@ In order to connect to mount go to Mount tab in settings
     ![image](https://github.com/user-attachments/assets/56b5e254-d0a7-456b-9337-5f1b44d2029f)
 
     Note you can also connect to remote indi server by using `indi:remote` driver name
-2.  Select communication settings and host/port, and press connect. Note on Android only network (wifi) mount controls
-    are supported, in Linux and remote indi server serial connection is supported as well
+2.  Select communication settings as `protocol/host:port`, and press connect. Note on Android only network (wifi) mount controls
+    are supported, on Linux and remote indi server serial connection is supported as well
 
-    ![image](https://github.com/user-attachments/assets/c0228cfb-562e-4ede-86a4-0dec83402722)
+    ![image](https://github.com/user-attachments/assets/12dbe2f7-dcb0-4967-846e-5b248608a0b8)
+
 3.  You now see a general settings tab with information and various options for mount
     
-    ![image](https://github.com/user-attachments/assets/1d90440f-ba27-4e8f-a8c3-4938d3109bef)
+    ![image](https://github.com/user-attachments/assets/9e0743a5-987e-4cd8-a3ef-d0cd02290bac)
+
 
     Some of the options: 
     
-    - Tracking speed
+    - Tracking speed: Lunar, Sidereal and Solar and start, stop tracking. Change upon goto.
+    - Action on reaching meridian: either stop tracking or perform flip
     - Min/Max altitude limits - they are enforced strictly on goto, but during manual slew or slew to the target, the mount may slightly pass these limits - so use with care 
     - Geolocation and pointing information
     - Alignment information. When mount support alignment via INDI number of alignment points is shown. You can reset the alignment by pressing "Reset" button. Alignment is preserved between application starts. So if you shut down the mount and restarted it, it is good idea to reset the alignment.
     - "Sun" goto support - it is disable by default for safety reasons. Enable only with proper solar equipment
+    - Show coordinate options on main screen
 
 ## General controls
 
