@@ -1,6 +1,35 @@
-## Running the app on Linux
+## Installing from the package
 
-Build the app (see Readme) and run `./build/ols_cmd config.js`.
+Just untar it at any location needed `tar -xvf OpenLiveStacker_v*.tar.bz2` and run `./bin/ols_gui`
+After running it a menu entry for OpenLiveStacker will be added
+
+## Running the app UI
+
+You start the app by running `ols_gui` - it creates as startup menu to run actual stacking process that is controlled via browser
+
+![image](https://github.com/user-attachments/assets/9eb765f2-ff47-4bc4-aef2-d76d0c39b398)
+
+- Select the camera driver and options if applicable
+    - For Meadebased ToupTek camera check OEM checkbox
+    - For indi/indigo cameras provide the correct ip:port 
+    - For watch directory - provide correct format, size and directory to watch
+- Enable camera debug option - for debug purpose
+- Memory size limit - limit the memory OpenLiveStacker can use or 0 for unlimited
+- IP/Port the OLS will listen on - for web interface
+- Data - location of all the data - stacked frames, calibrations frames, astap database etc. Default is `~/OpenLiveStacker`
+- Option to start indi or indigo drivers - note install independently
+    - Indi camera and mount drivers
+    - Indigo camera (note indigo mounts are not supported yet)
+  This is convenient when you don't want to run indi via EKOS/KStars - lightweight solution
+- Save configuration - just save settings (done automatically upon start)
+- Start OpenLiveStacker - start actual stacking software (you can  now access it via web interface `http://127.0.0.1:8080` or the port/url provided
+- Open Browser - automatically open the browser window for OLS
+- Stop and Exit - stop services indi/indigo, OLS and exit the programm
+
+
+## Running the app on Linux from command lince
+
+Build the app (see Readme) and run `./bin/ols_cmd config.js`.
 
 The `config.js` contains following fields:
 
