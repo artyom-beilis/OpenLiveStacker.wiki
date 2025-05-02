@@ -20,19 +20,20 @@ Connect the camera to the device.
 
 Note: Connecting the camera to your phone or tablet may require a USB to type-C or to micro-usb adaptor, depending on the device model. The Android device must support OTG and OTG needs to be enabled under settings. 
 
-Note: Some cameras may need external power to be provided. For example SVBony's SV105 camera cable comes with an additional USB power input.
 
-![image](https://github.com/user-attachments/assets/c22d6afb-3cf2-48ef-aa49-bb39011b6469)
+![image](https://github.com/user-attachments/assets/8d49b013-f24d-4fdb-a3e9-1ea48a4e80ea)
 
 There are following items on the screen:
 
-- Start application using different drivers:
-    - USB Video Class (UVC) Driver - standard protocol used for web-cameras and cameras like SVBony SV105.
-    - Start application using ASI ZWO camera driver 
-    - Start application using ToupTek camera driver 
-    - Start application using Gphoto2 camera driver (DSLR/Mirrorless)
-    - Start application using internal Android camera driver (Internal)
-    - Start application using simulation video of M44 captured with telescope with 400mm focal length and 3.75um pixel size very useful for testing and demonstration purposes.
+- Driver Selection and Start button, with following drivers in the list:
+    - "Simulated" - simulation, recording of M44
+    - "ASI ZWO" - for ASI ZWO cameras
+    - "ToupTek" - for ToupTek and Meade cameras based on ToupTek
+    - "USB Video Class" - standard protocol used for web-cameras and cameras like SVBony SV105.
+    - "GPhoto2 (DSLR)" - for DSLR/Mirrorless cameras
+    - "Indi Remote" - access remote camera via indi protocol, when selected remote indi ip:port needed to be provided
+    - "Android Camera" - device builtin camera
+    - "Simulated" - simulation video of M44 captured with telescope with 400mm focal length and 3.75um pixel size very useful for testing and demonstration purposes.
 - Option: use internal phone storage or externally mounted SD card
 - Option: use UI in landscape more regardless of the device orientation
 - Option: open the UI in external browser rather than internal webview
@@ -361,6 +362,16 @@ Once you press on `Solve` button astap started and if it succeeds an image with 
 If solving fails a error message will be shown. You can press "Restart" button and try solving again after adjusting.
 
 ## Camera Specific Notes:
+
+### Indi Camera
+
+You can access remote indi server via host:port. 
+
+Notes:
+
+- It takes some time to load all options - wait patiently
+- Currently it supports only trigger based capture so you will not get high frame rate due to protocol delay: synchronos capture, download
+- Indigo cameras via indi bridge are not supported
 
 ### DSLR/GPhoto2
 
