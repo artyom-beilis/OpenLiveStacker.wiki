@@ -20,6 +20,14 @@
 
 ## Large Tasks
 
+### Written Documentation
+
+- Improve in any way possible
+
+### Create introduction video
+
+Covering multiple topics
+
 ### Improve Multi-View/remote access support
 
 Details
