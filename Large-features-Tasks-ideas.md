@@ -5,9 +5,7 @@
 ### High Priority
 
 - Pinch zoom!
-- Add black level to asi driver 
 - Allow recovery from big step automatically
-- Auto-Save at least with dynamic mode
 
 ### Nice to Have
 
