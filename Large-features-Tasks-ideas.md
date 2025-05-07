@@ -90,7 +90,9 @@ To make better UI/UX with modern tech
 
 - Done
     - Mount support
-    - Improve non-tracking Stacking - 
+    - Improve non-tracking Stacking
+    - Add black level to asi driver 
+    - Auto-Save at least with dynamic mode
 - Not needed
     - Fix Field Rotation Calculation does not seems to be nessary
 
