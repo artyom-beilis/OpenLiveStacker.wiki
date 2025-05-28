@@ -1,12 +1,5 @@
 # TODO
 
-## Usability Fixes - Small Tasks
-
-### High Priority
-
-- Pinch zoom!
-- Allow recovery from big step automatically
-
 ### Nice to Have
 
 - Record live stacking video (MJPEG)
@@ -31,18 +24,6 @@ Covering multiple topics
 
 Details
 
-- Add option to allow/deny remote access in App UI.
-  you don't want others to view your app without your
-  knowledge.
-
-- Add port number to Android settings
-
-- Move browser based settings storage to server side
-  (for example, defaults, profiles etc) 
-  so if you operate remotely your settings aren't going to
-  be lost.
-  
-  Currently I use web-storage to save all config
 
 - Add jpeg quality control so traffic load can be reduced
   for public events
@@ -93,6 +74,12 @@ To make better UI/UX with modern tech
     - Improve non-tracking Stacking
     - Add black level to asi driver 
     - Auto-Save at least with dynamic mode
+    - Pinch zoom!
+    - Allow recovery from big step automatically
+    - Add option to allow/deny remote access in App UI.
+    - Add port number to Android settings
+    - Move browser based settings storage to server side
+
 - Not needed
     - Fix Field Rotation Calculation does not seems to be nessary
 
