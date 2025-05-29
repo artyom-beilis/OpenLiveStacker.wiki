@@ -260,7 +260,10 @@ How this mode behaves:
 - If movement of the mount detected (sudden gap in stacking) the stack is reset and started from the begging
 - The stacked image always refers to latest live video location - but it get enhanced with previous captured images
 
-There is an additional parameter of "Skip Frames" before stacking is started - to let the mount and the scope shop shaking after the movement. Typical recommended values is 3-5 depending on the exposure time and stability of the mount.
+Additional settings: 
+
+- Filter: Delay after move - the minimal number of seconds to wait after movement before stacking once again
+- Saving: auto save if collected more than N seconds of data. When movement is detected and N seconds of data was stacked - save the image before restarting the stack
 
 Some technical details, the stacking calculates average of the frames till a certain level N of frames is reached - such that too much of the old data is present in the stack - basically N is the number of frames needed to 1/8 of FOV to be out. And if the number is larger the older values receive a decay:
 
