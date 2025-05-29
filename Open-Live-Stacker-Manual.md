@@ -193,7 +193,7 @@ So for example if you set Delay for 5 seconds and white screen for 3 seconds tha
 
 ### Deep Space Objects Stacking
 
-![image](https://github.com/artyom-beilis/OpenLiveStacker/assets/14816918/b64512a0-1614-4f03-8d7a-72cbec72a080)
+![image](https://github.com/user-attachments/assets/6eb53419-5557-420a-93d7-bbe8f90c716f)
 
 Lets go over parameters:
 
@@ -224,8 +224,15 @@ Darks, Flats and Dark Flats - you can select ones that you prepared before from 
 - Exposure Mpl - synthetic exposure multiplier when several adjacent images are added as if they were single exposure - without registration. It is very useful when maximal camera exposure is too limited - this improves signal for stacking and reduces the overall load on the system.
 - Remove Gradient - apply automatic calculation of linear gradient for source images. It helps when due to light pollution or light sources there are noticeable gradients in FOV.
 - Remove Satellites - remove satellite trails - basically it removes brightest pixel from the stack, so if for example use collected 10 frames only 9 out of 10 data points per pixels are used for an average and maximal is thrown away
-- Save All Frames - saves all input light frames in stack under `debug` directory so they can be used either for debugging or offline post processing.
 - Delay (s) - set a delay of N seconds. It is useful when the smartphone or tablet are connected directly to the scope or mount. This activates the delay of N seconds before stack stars, additionally when pause is pressed last frame is discarded to prevent motion blur entering the stack.
+
+#### Saving Parameters
+
+![image](https://github.com/user-attachments/assets/1206c5c3-6304-4d93-a2e6-9aaad7d85937)
+
+
+- Save All Frames - saves all input light frames in stack under `debug` directory so they can be used either for debugging or offline post processing.
+- Save TIFF - save non stretched 16 bit files in addition to jpeg
 
 ### Planetary stacking
 
