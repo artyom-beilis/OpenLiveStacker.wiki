@@ -20,8 +20,7 @@ Connect the camera to the device.
 
 Note: Connecting the camera to your phone or tablet may require a USB to type-C or to micro-usb adaptor, depending on the device model. The Android device must support OTG and OTG needs to be enabled under settings. 
 
-
-![image](https://github.com/user-attachments/assets/8d49b013-f24d-4fdb-a3e9-1ea48a4e80ea)
+![image](https://github.com/user-attachments/assets/e62d5aaa-4e60-402c-a139-95d491a8fb82)
 
 There are following items on the screen:
 
@@ -36,8 +35,10 @@ There are following items on the screen:
     - "Simulated" - simulation video of M44 captured with telescope with 400mm focal length and 3.75um pixel size very useful for testing and demonstration purposes.
 - Option: use internal phone storage or externally mounted SD card
 - Option: use UI in landscape more regardless of the device orientation
-- Option: open the UI in external browser rather than internal webview
+- Option: allow remote access to the web-UI via HTTP - allows to connect the device via network using browser.
+- Option: enable camera debugging - save detailed camera log
 - The limit on memory to use for image processing. 0 for no limit. Default 1/4 of RAM.
+- HTTP port: port the internal web UI is accessible. Default 8080, for example if the ip of the device is 192.168.4.2 than the UI can be accessed via `http://192.168.4.2:8080` 
 - Information about the location of the saved data
 
 
