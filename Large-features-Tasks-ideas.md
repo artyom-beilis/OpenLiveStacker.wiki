@@ -1,16 +1,28 @@
 # TODO
 
-### Nice to Have
-
-- Record live stacking video (MJPEG)
-- simplify building of calibration frames (keep all info like camera, exposure, frame size etc) in db
-- auto tune exposure/gain for flats.
-- Save image from live view
-- auto fill FOV/Focal Length from astap
-- read pixel size from camera if possible
-- Use AstroTiff - i.e. add FITS metadata to tiff files  
 
 ## Large Tasks
+
+### Windows support
+
+First of all check if needed at all... main advantage of OLS over SC is web interface, ability to run remotely.
+
+Most critical part of Window support is implementing ALPACA Restful interface to be able to use with ASCOM
+
+- API is REST so should be easy to implement
+- Will runs on Linux, Windows and Android
+
+Check feasible to build libgphoto using mingw, check if possible to use mingw with ASI, Touptek SDK or use libgphoto build on Mingw with MSVC build
+
+### Add Bino-Viewer Support
+
+Add support of display showing images for VR (like Google Cardboard VR) 
+
+### Improved Mount Features
+
+- Add dithering support
+- Add auto-recenter
+
 
 ### Written Documentation
 
@@ -34,28 +46,21 @@ Details
   So give user capability to define pin code and only ones
   who logged in can actually modify OLS settings
 
-
-### Windows support
-
-First of all check if needed at all... main advantage of OLS over SC is web interface, ability to run remotely.
-
-Most critical part of Window support is implementing ALPACA Restful interface to be able to use with ASCOM
-
-- API is REST so should be easy to implement
-- Will runs on Linux, Windows and Android
-
-Check feasible to build libgphoto using mingw, check if possible to use mingw with ASI, Touptek SDK or use libgphoto build on Mingw with MSVC build
-
-### Improved Mount Features
-
-- Add dithering support
-- Add auto-recenter
-
 ### Add reduced ROI for Android camera/smartphone stacking
 
 Since Android FOV is usually limited by eyepiece that creates a circle in the image.
 
 Need to detect it and reduce registration ROI - otherwise stacker will lock on the circle instead of stars.
+
+### Nice to Have
+
+- Record live stacking video (MJPEG)
+- simplify building of calibration frames (keep all info like camera, exposure, frame size etc) in db
+- auto tune exposure/gain for flats.
+- Save image from live view
+- auto fill FOV/Focal Length from astap
+- read pixel size from camera if possible
+- Use AstroTiff - i.e. add FITS metadata to tiff files  
 
 
 ### Polar Alignment
