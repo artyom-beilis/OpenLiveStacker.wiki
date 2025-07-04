@@ -251,6 +251,21 @@ Version 29 introduced image quality filters support. There are 3 filter types
 - Min Stat Size - collect statistics over 1st N images before filters are applied
 - Drop First Frames - use first "Min Stat Size" frame only to collect statistics - only available for planetary stacking
 
+### Dithering
+
+Dithering allows to do small random mount movements while stacking preventing "walking noise" patterns. It works only for DSO stacking with mount that supports pulse guiding.
+
+![image](https://github.com/user-attachments/assets/f482b985-0cb5-4886-91bc-f7104d21938f)
+
+Options
+
+- Enable turn the feature on
+- Radius in arcsec - the radius withing the random movements are performed
+- Frequency - how often does dithering required
+- Delay - how much time to wait for the mount to settle before continuing stacking - note at least 1 image will be thrown away so plan accordingly. For example if exposure is 10s and delay is 3s than one frame is thrown. If the delay lets say 5s and exposure is 4s that at least two frames will be thrown
+
+During stacking you'll be notified when dither starts and ends. During this time no stacking is performed.
+
 ### Non-Tracking Dynamic
 
 This is special stacking mode designed for non-tracking mounts for "eyepiece like" experience.
