@@ -387,6 +387,42 @@ Once you press on `Solve` button astap started and if it succeeds an image with 
 
 If solving fails a error message will be shown. You can press "Restart" button and try solving again after adjusting.
 
+### Polar Alignment
+
+In order to do polar alignment you need to be able to see the sky in close proximity to the pole.
+
+First do rough polar alignment using known geolocation and compass so you'll be withing several degrees on polar axis. Point the telescope in this direction and under plate solving menu select "Pol. Align" and press "Ok"
+
+![image](https://github.com/user-attachments/assets/e49ae17f-1ad2-4424-a1d8-a10ccfa4bbf4)
+
+It would plate solve the image and if successful request rotate the RA axis by around 90 degrees for best result.
+
+![image](https://github.com/user-attachments/assets/0136e81f-5093-422f-8cb7-7ca36c7a5b8d)
+
+Press Ok and move the RA axis. Note you may use either built in mount control or external one. It is not requires to control the mount via OLS to support polar alignment.
+
+After moving the RA axis you need to tap on "Polar Align 2nd Point" button either here:
+
+![image](https://github.com/user-attachments/assets/f8044931-0c83-4fb9-a326-326416ed672f)
+
+Or if adjustments needed or failure to solve here 
+
+![image](https://github.com/user-attachments/assets/75074626-4c0b-4a96-a6b2-022af7a485ef)
+
+If successful you'll be given the notification on result
+
+![image](https://github.com/user-attachments/assets/4722cbf3-0284-45a5-a641-85e0b08bc179)
+
+And the solver will be configured to continue tracking the target from the current position.
+
+![image](https://github.com/user-attachments/assets/f67975b4-e013-442e-a152-7ec3f2e5df58)
+
+So you need to adjust the wedge to reduce the error to minimum you need.
+
+After aligning you can restart the polar alignment procedure to make sure the error is indeed small.
+
+*Tip:* if the plate solvers struggle you may go to dynamic-non-tracking stacking mode to allow real time stacking and update of the image so the solving will be done on a stacked image.
+
 ## Camera Specific Notes:
 
 ### Indi Camera
