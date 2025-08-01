@@ -21,3 +21,22 @@
 
 <img width="1114" alt="image" src="https://github.com/artyom-beilis/OpenLiveStacker/assets/7903045/e77e9be7-bac8-42c2-8229-b0e81315b3bf">
  
+Than follow the usual steps for building OpenLiveStacker under Linux.
+
+You can attach USB device to Linux environment using usbip, follow this instructions: https://learn.microsoft.com/en-us/windows/wsl/connect-usb
+
+1. Install usbip-win from official package https://github.com/dorssel/usbipd-win
+2. Run as administration `usbipd list` - you'll see devices like
+
+    ```
+    5-3    03c3:224a  ZWO ASI224MC Camera        
+    ```
+3. Bind it `usbipd bind --busid 5-3`
+4. Attach to wsl `usbipd attach --wsl --busid 5-3`
+5. Now in Ubuntu in WSL you can run lsubs
+    
+    ```
+    $ lsusb
+    Bus 001 Device 004: ID 03c3:224a ZWO ASI224MC
+    ```
+6. You may need to change permissions of the device to access it  `sudo chmod 666 /dev/bus/usb/001/004` - note Bus and Device ids in lsusb output
