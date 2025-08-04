@@ -3,26 +3,18 @@
 
 ## Large Tasks
 
-### Windows support
-
-First of all check if needed at all... main advantage of OLS over SC is web interface, ability to run remotely.
-
-Most critical part of Window support is implementing ALPACA Restful interface to be able to use with ASCOM
-
-- API is REST so should be easy to implement
-- Will runs on Linux, Windows and Android
-
-Check feasible to build libgphoto using mingw, check if possible to use mingw with ASI, Touptek SDK or use libgphoto build on Mingw with MSVC build
-
 ### Add Bino-Viewer Support
 
 Add support of display showing images for VR (like Google Cardboard VR) 
 
+### Focuser Support
+
+- 1st stage basic manual focuser control via alpaca/indi
+- 2nd stage auto focus
+
 ### Improved Mount Features
 
-- Add dithering support
 - Add auto-recenter
-
 
 ### Written Documentation
 
@@ -84,6 +76,9 @@ To make better UI/UX with modern tech
     - Add option to allow/deny remote access in App UI.
     - Add port number to Android settings
     - Move browser based settings storage to server side
+    - Windows support
+    - Alpaca support
+    - Add dithering support
 
 - Not needed
     - Fix Field Rotation Calculation does not seems to be nessary
