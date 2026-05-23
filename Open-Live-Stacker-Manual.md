@@ -482,7 +482,7 @@ To use - go to Bino tab and configure your phone parameters - it is critical to 
 
 Note: all values are in millimetres
 
-<img width="1513" height="719" alt="image" src="https://github.com/user-attachments/assets/538e0843-e88f-41bb-9b37-ec79dac0a2ce" />
+<img width="757" height="360" alt="image" src="https://github.com/user-attachments/assets/ce90a435-e0a8-4193-96fa-9786f8563317" />
 
 How to use:
 
@@ -493,6 +493,8 @@ How to use:
 - After opening VR view tap on "FS" button - full screen - it both prevents from the screen to go to "sleep" and expands the view
 - Now you can put the phone into VR goggles and observe the space in bino-eyepiece
 - Control all OLS functionality as usually switching between live and normal stack would automatically update "binoviewer"
+
+Known issues: iOS does not allow true full screen view so a bar can be show. You may install the viewer as "the app" so the view would not show the address bar
 
 
 ## Saved data
