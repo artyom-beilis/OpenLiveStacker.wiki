@@ -464,6 +464,35 @@ How to use:
 
 *Warning:* it is better not to use full camera resolution, use smaller image size like 1920x1080 or 1280x720 for jpeg/mono and use binning and roi for raw images. These cameras usually don't support long exposures and they can easily overload computation pipeline of handheld device.
 
+## Eyepiece/Bino Viewer
+
+You have a support of eyepiece/bino viewer built-on to OLS. It is designed to work with simple VR Goggles like Google Cardboard or similar.
+
+Note: the best setup is to remotely access the OLS from a smartphone over a local network via browser on a phone. You can connect USB cable to the phone inside VR goggles but it would be less comfortable and you will not be able to control OLS while having bino image.
+
+<img width="579" height="290" alt="image" src="https://github.com/user-attachments/assets/f45f20e8-a759-42d1-a6c6-9999138465b2" />
+
+To use - go to Bino tab and configure your phone parameters - it is critical to have these values set correctly so the image is shown properly inside the goggles.
+
+- Screen widths in mm - it gives all the scale - note the width in the "landscape view" as it would be inside goggles.
+- Pupillary distance in mm - it is the distance between the centres of the lens in the goggles. Usually 60mm.
+- Gap between the bino circles - since you always have a "dead spot" between them
+- FPS limit - the limit for redrawing the image - lower to reduce power consumption
+- Enable Bino - uncheck if you want a custom mono viewer instead of Bino
+
+Note: all values are in millimetres
+
+<img width="1513" height="719" alt="image" src="https://github.com/user-attachments/assets/538e0843-e88f-41bb-9b37-ec79dac0a2ce" />
+
+How to use:
+
+- make sure the phone that goes to the goggles is in the same wifi network as OLS. 
+- When starting OLS make sure that you enable remote access (either on Android, Windows or Linux)
+- Access OLS UI via ip address in the LAN, for example `http://10.0.0.5:8080/`
+- Go to bino viewer and tap on the link - or alternatively save the link in the bookmarks
+- After opening VR view tap on "FS" button - full screen - it both prevents from the screen to go to "sleep" and expands the view
+- Now you can put the phone into VR goggles and observe the space in bino-eyepiece
+- Control all OLS functionality as usually switching between live and normal stack would automatically update "binoviewer"
 
 
 ## Saved data
